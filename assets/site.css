@@ -413,3 +413,23 @@ h1,h2,h3,.title{text-wrap:balance}
   .about-btn:hover .arrow{opacity:1}
 }
 html[data-theme="dark"] .about-btn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 4px 12px -4px rgba(0,0,0,.5)}
+
+/* ---------- About: citations and references ---------- */
+sup.cite{font-size:.68em;line-height:0;vertical-align:.62em;margin-left:1px;font-variant-numeric:tabular-nums}
+sup.cite a{display:inline-block;min-width:1.5em;padding:1px 3px;border-radius:5px;text-align:center;font-weight:600;color:var(--muted);text-decoration:none;transition:color 160ms ease,background-color 160ms ease}
+@media (hover:hover) and (pointer:fine){ sup.cite a:hover{color:var(--text);background:var(--accent-soft)} }
+.refs{max-width:690px;margin-top:88px;padding-top:28px;border-top:1px solid var(--rule)}
+.refs h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:inherit}
+html[lang="zh"] .refs h2{letter-spacing:.12em}
+.ref-list{list-style:none;margin:18px 0 0;padding:0;counter-reset:none}
+.ref-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 12px 12px 8px;margin:0 -12px 0 -8px;border-radius:10px;scroll-margin-top:96px;transition:background-color 600ms ease}
+.ref-list li + li{margin-top:2px}
+.ref-n{font-size:13px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;text-align:right;padding-top:2px}
+.ref-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ref-title{font-size:15px;font-weight:500;line-height:1.45;color:var(--text);text-decoration:none;text-wrap:pretty}
+.ref-title::after{content:" ↗";font-size:.85em;color:var(--faint);transition:color 160ms ease}
+@media (hover:hover) and (pointer:fine){ .ref-title:hover{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px} .ref-title:hover::after{color:var(--muted)} }
+.ref-meta{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.ref-venue{font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--faint)}
+.ref-list li:target{background:var(--accent-soft);transition-duration:200ms}
+@media (max-width:719px){ .refs{margin-top:64px} .ref-list li{grid-template-columns:22px minmax(0,1fr);gap:8px} }
