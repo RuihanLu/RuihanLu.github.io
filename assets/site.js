@@ -116,3 +116,19 @@ document.querySelectorAll('.flip').forEach((b) => {
     }
   }
 })();
+
+// About: load the YouTube player only when the visitor presses play.
+document.querySelectorAll('.mv[data-yt]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    f.title = b.getAttribute('aria-label');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    const wrap = document.createElement('div');
+    wrap.className = 'mv playing';
+    wrap.append(f);
+    b.replaceWith(wrap);
+  });
+});
