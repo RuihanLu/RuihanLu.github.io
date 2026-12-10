@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="More about me · Ruihan Lu" data-title-zh="关于我 · Ruihan Lu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More about me · Ruihan Lu</title>
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<meta name="description" content="The longer story behind Ruihan Lu: medical vision-language models as the main line, and a side quest through 3D vision and robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="index.html">Ruihan Lu</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html"><span lang="en">Home</span><span lang="zh">主页</span></a>
+      <a href="index.html#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
+      <a href="index.html#projects"><span lang="en">Projects</span><span lang="zh">项目</span></a>
+      <a href="about.html" aria-current="page"><span lang="en">More about me</span><span lang="zh">关于我</span></a>
+    </nav>
+    <div class="controls">
+      <button class="lang" id="lang" type="button" aria-label="Switch language">中文</button>
+      <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="doc" id="page">
+
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title"><span lang="en">On this page</span><span lang="zh">本页目录</span></p>
+      <a href="#medical"><span lang="en">The main line</span><span lang="zh">主线</span></a>
+      <a href="#sidequest"><span lang="en">The side quest</span><span lang="zh">支线</span></a>
+      <a class="sub" href="#arm"><span class="num">01</span><span><span lang="en">Robot arms</span><span lang="zh">机械臂</span></span></a>
+      <a class="sub" href="#nerf"><span class="num">02</span><span>NeRF</span></a>
+      <a class="sub" href="#splatting"><span class="num">03</span><span>3DGS</span></a>
+      <a class="sub" href="#futureverse"><span class="num">04</span><span>Diffusion, World Model and Pano</span></a>
+      <a class="sub" href="#vlm"><span class="num">05</span><span>3D VLM</span></a>
+      <a class="sub" href="#robots"><span class="num">06</span><span><span lang="en">Robots</span><span lang="zh">机器人</span></span></a>
+      <a href="#sideb"><span lang="en">Side B</span><span lang="zh">B 面</span></a>
+    </aside>
+
+    <main>
+      <header class="page-head">
+        <h1 class="in"><span lang="en">More about me</span><span lang="zh">关于我</span></h1>
+        <p class="tagline in d1">
+          <span lang="en"><span class="day">Medical VLMs by day</span>, <span class="night">3D &amp; robots by&nbsp;night.</span></span>
+          <span lang="zh"><span class="day">白天研究医疗 VLM</span>，<span class="night">夜晚探索 3D 与机器人。</span></span>
+        </p>
+        <p class="welcome in d2"><span lang="en">Glad you want to know more about me. If we ever get the chance to meet, a glass of single malt whisky is on me.</span><span lang="zh">很高兴你想多了解我一些。如果有机会见面，我请你喝一杯单一麦芽威士忌。</span></p>
+      </header>
+
+      <section class="chapter" id="medical" style="--c:var(--accent)">
+        <div class="kicker"><span class="dot"></span><span lang="en">The main line · PhD</span><span lang="zh">主线 · 博士研究</span></div>
+        <h2><span lang="en">Teaching models to read scans like radiologists</span><span lang="zh">让模型像放射科医生一样读片</span></h2>
+        <div class="prose">
+          <div lang="en">
+            <p>My PhD focuses on <b>medical vision-language models</b>, with a particular emphasis on <b class="ink">3D visual grounding</b>. A model can produce a fluent, clinically plausible CT report and still mislocate the abnormality in 3D space. Matching a radiologist's phrasing does not prove that the model found the right lesion.</p>
+            <p>Clinical reports are also inherently selective. A scan may contain both a tumor and a benign cyst, while the report records only the tumor. Under text-only evaluation, a model that overlooks the cyst appears accurate, whereas one that identifies it is <b>penalized as hallucinating</b>. Text alone cannot distinguish a true visual finding from a fabricated one.</p>
+            <p>We therefore returned to the image itself. <b>CT-Lesion</b> provides voxel-level annotations from seven radiologists for every visible lesion across brain, chest, and abdomen, regardless of whether it appears in the report. Building on this dataset, we aligned report sentences with the <b>exact 3D regions</b> they describe <i>(under review)</i>. This foundation opens up the problem I care about most: grounding every generated statement in volumetric evidence, and catching unsupported claims before they reach a clinician. My goal is <b class="ink">a model that can point to everything it says, and admits when it cannot.</b></p>
+          </div>
+          <div lang="zh">
+            <p>我的博士研究聚焦于<b>医疗视觉-语言模型</b>，核心关注点是<b class="ink">三维视觉定位（3D Grounding）</b>。现有的 CT 模型即便能生成行文流畅的诊断报告，也未必在三维体数据中找准了病变位置。文字与医生报告吻合，并不能证明模型真正看对了病灶。</p>
+            <p>另一方面，临床报告本身具有选择性。同一例影像中若同时存在肿瘤与良性囊肿，报告往往只记录关键的肿瘤。仅以文本作为评测标准时，漏检囊肿的模型会被判为准确，如实指出囊肿的模型反而会被<b>误判为幻觉</b>。单靠文本监督，无法区分真实的视觉发现与语言臆测。</p>
+            <p>因此我们回到影像本身。在 <b>CT-Lesion</b> 中，七位放射科医生逐层勾画了脑、胸、腹 CT 中的<b>全部可见病灶</b>，无论报告是否提及。在此基础上，我们进一步将报告中的每一句描述关联到对应的<b>三维解剖与病灶区域</b>（论文在审）。有了完整的视觉真值与图文对齐数据，下一步正是我最期待的方向：让模型生成的每一句结论都有据可查，并在临床阅片前识别、拦截缺乏影像支撑的幻觉。我希望做出的模型，<b class="ink">所说的每一句话都能在影像中指出依据，无法确认时便坦诚存疑。</b></p>
+          </div>
+        </div>
+        <div class="paper">
+          <div class="thumb fit"><img src="assets/ct-lesion.jpg" alt=""></div>
+          <div class="body">
+            <div class="venue pub"><b>NeurIPS 2026</b></div>
+            <div class="title"><i>CT-Lesion</i>: A Multi-Region CT Dataset for Co-existing Lesion Segmentation and Detection</div>
+            <div class="authors"><b>Ruihan Lu*</b>, Leiqiang Pan*, Shijie Wang, Dingyi Zhang, Jianjun Shen, Xin Yu</div>
+            <div class="tldr"><span lang="en">500 brain, chest, and abdomen CTs with voxel-level annotations by seven radiologists across 28 co-existing lesion types.</span><span lang="zh">500 例脑、胸、腹临床 CT，由七位放射科医生逐层标注全部 28 类共存病灶。</span></div>
+            <div class="links"><a href="https://openreview.net/forum?id=7utEDwCdTe" target="_blank" rel="noopener">Paper</a><a href="https://huggingface.co/datasets/RyannLu/CT-Lesion" target="_blank" rel="noopener">Dataset</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="sidequest" style="--c:var(--amber)">
+        <div class="kicker"><span class="dot"></span><span lang="en">The side quest · after hours</span><span lang="zh">支线 · 课题之外</span></div>
+        <h2><span lang="en">A long road through 3D, one glass at a time</span><span lang="zh">一路走过的 3D，和那些带着麦芽香的夜晚</span></h2>
+        <div class="prose">
+          <p lang="en">3D vision was never my assigned topic, yet I keep returning to it. Along the way it brought close friends and late evenings debating geometry, rendering, and space in a room filled with the malty scent of whisky. Some of those conversations grew into papers, and many more into engineering projects. Several projects were built in industry and cannot be open-sourced, so I share them here briefly through images and notes. If any of them interests you, feel free to <a class="cta" href="mailto:Ruihan.Lu@uq.edu.au">email me</a>.</p>
+          <p lang="zh">三维视觉并非我的既定课题，却是我始终放不下的兴趣。这一路结识了许多志同道合的朋友，也有许多夜晚，在充满威士忌麦芽香气的房间里，一起讨论几何、渲染与空间表达。其中一些讨论沉淀成了论文，更多的则做成了实际系统。部分项目完成于工业界，不便开源，这里仅以图文略作记录；若有你感兴趣的方向，欢迎<a class="cta" href="mailto:Ruihan.Lu@uq.edu.au">来信交流</a>。</p>
+        </div>
+        <div class="stages">
+
+          <section class="stage" id="arm">
+            <h3><span class="num">01</span><span><span lang="en">Robot arms</span><span lang="zh">机械臂</span></span><small lang="en">where it began</small><small lang="zh">起点</small></h3>
+            <div class="prose">
+              <p lang="en">My interest began during my undergraduate internship at <b><a href="https://www.motus.com.cn" target="_blank" rel="noopener">Motus</a></b> in Wuhan. Working hands-on with a <b>6-DoF robotic arm</b> forced me to think concretely about poses, coordinate frames, and spatial geometry. That internship left no public demo, but it was where <b class="ink">3D shifted from abstract algebra into tangible space.</b></p>
+              <p lang="zh">一切始于本科在<b><a href="https://www.motus.com.cn" target="_blank" rel="noopener">武汉穆特科技</a></b>（Motus）的工程实习。亲手调试<b>六自由度机械臂</b>的经历，让我第一次必须在现实空间里严肃对待位姿、坐标系与几何变换。那段实习虽未留下公开展示的项目，却让我意识到<b class="ink">三维不只是纸面上的矩阵，而是真实的物理空间。</b></p>
+            </div>
+          </section>
+
+          <section class="stage" id="nerf">
+            <h3><span class="num">02</span><span>NeRF</span><small lang="en">scenes you can touch</small><small lang="zh">可交互的场景</small></h3>
+            <div class="prose">
+              <p lang="en">When NeRF represented scenes as continuous neural fields, my immediate curiosity was whether we could <b>reach in and manipulate objects</b> rather than only render new views. Building on Object-NeRF, we extracted an object from one reconstructed scene and composited it into another, moving a Minecraft block from a desk onto a chair in a real room with proper occlusion. Rough as that early prototype was, it clarified what draws me to 3D: <b class="ink">not passive viewing, but spatial interaction.</b></p>
+              <p lang="zh">NeRF 将三维场景表示为连续神经场后，我首先想到的不是单纯渲染新视角，而是<b>能否移动和编辑场景中的物体</b>。基于 Object-NeRF，我们将一个重建场景中的物体提取出来并合成到另一处真实室内场景中，同时保持正确的空间遮挡。这个早期原型虽然简朴，却让我明确了自己真正着迷的方向：<b class="ink">不只是观看三维场景，而是与它交互。</b></p>
+            </div>
+            <div class="paper">
+              <div class="thumb"><img src="assets/editable-nerf.gif" alt=""></div>
+              <div class="body">
+                <div class="venue"><b>NeRF</b><span lang="en">Personal project</span><span lang="zh">个人项目</span></div>
+                <div class="title"><i>Editable Object NeRF</i></div>
+                <div class="authors"><span lang="en">Cross-scene neural object compositing, built on Object-NeRF</span><span lang="zh">基于 Object-NeRF 的跨场景三维物体提取与合成</span></div>
+                <div class="tldr"><span lang="en">Extracts an object from one trained NeRF scene and composites it into another with consistent occlusion.</span><span lang="zh">将一个训练好的 NeRF 场景中的物体提取并合成至另一场景，保持正确的遮挡关系。</span></div>
+                <div class="links"><a href="https://github.com/RuihanLu/EditableObjectNeRF" target="_blank" rel="noopener">Code</a></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="stage" id="splatting">
+            <h3><span class="num">03</span><span>3DGS</span><small lang="en">who owns a scene?</small><small lang="zh">场景的归属</small></h3>
+            <div class="prose">
+              <p lang="en"><b>3D Gaussian Splatting</b> made reconstructed scenes lightweight and easy to distribute, raising an overlooked question: <b>how can we verify ownership of a 3D asset?</b> Watermarking Gaussians is nontrivial because altering a single pixel affects many overlapping primitives simultaneously. In <b>CopyRGaussian</b>, we designed a <b>global-local watermarking scheme</b> that withstands this coupling while preserving rendering fidelity, <b class="ink">keeping signatures invisible yet verifiable from any view.</b></p>
+              <p lang="zh"><b>3D Gaussian Splatting</b> 让三维资产变得轻量且易于传播，也引出了一个少有人触及的问题：<b>如何验证三维场景的版权归属？</b> 由于单个像素的渲染往往耦合了大量交叠的高斯图元，在其中嵌入水印并不容易。我们在 <b>CopyRGaussian</b> 中提出了<b>全局与局部结合的双层水印机制</b>，在保证渲染质量的同时抵御图元耦合干扰，<b class="ink">使版权信息肉眼不可见，却能从任意视角稳定提取。</b></p>
+            </div>
+            <div class="paper">
+              <div class="thumb fit"><img src="assets/copyrgaussian.jpg" alt=""></div>
+              <div class="body">
+                <div class="venue"><b>3DGS</b><span lang="en">Personal project</span><span lang="zh">个人项目</span></div>
+                <div class="title"><i>CopyRGaussian</i>: Protecting CopyRight of 3D Gaussians</div>
+                <div class="authors"><span lang="en">Global-local copyright watermarking for 3D Gaussian Splatting</span><span lang="zh">面向 3D Gaussian Splatting 的全局-局部双层版权水印</span></div>
+                <div class="tldr"><span lang="en">Embeds imperceptible ownership watermarks into coupled 3D Gaussians, decodable from arbitrary rendered views.</span><span lang="zh">在耦合的三维高斯图元中嵌入不可见版权水印，兼顾渲染画质与任意视角提取。</span></div>
+                <div class="links"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="stage" id="futureverse">
+            <h3><span class="num">04</span><span>Diffusion, World Model and Pano</span><small lang="en">at FutureVerse</small><small lang="zh">在 FutureVerse</small></h3>
+            <div class="prose">
+              <p lang="en">After my master's degree, I joined <b>FutureVerse</b> in Australia, and it became one of the most fulfilling and happiest stretches of my life. We explored a lot there and built many fun things together. We made a <b>3D object diffusion model</b> and tried some of the earliest designs for <b>world models</b>, combining <b>video diffusion</b>, <b>4DGS</b>, and camera motion to generate videos whose camera path could be controlled. That camera motion is essentially what VLA models now call an <i>action</i>; we just didn't call it that back then. My favorite project from that time is <b>PRISM</b>. Geometric transformers such as <b>VGGT</b> learn strong 3D priors from standard perspective images, whereas world models require full <b>360° panoramic views</b>. Rather than retraining VGGT from scratch, we reformulated its implicit pinhole camera assumption and transferred its 3D priors to panoramas through lightweight adaptation. The broader takeaway stayed with me: <b class="ink">world models should rest on explicit geometry, not video appearance alone.</b></p>
+              <p lang="zh">硕士毕业后，我加入澳大利亚的 <b>FutureVerse</b>，那是一段充实而愉快的研发时光。我们在那里探索了很多方向，一起做出了很多有趣的东西：做了一个<b>三维物体扩散模型</b>，也探索了最早期的<b>世界模型</b>，尝试把 <b>video diffusion</b>、<b>4DGS</b> 与镜头方向的移动结合起来，生成运镜可控的视频。这里的镜头移动，其实就是现在 VLA 里所说的 action，只是我们那时候还不这么叫它。其中我最偏爱的工作是 <b>PRISM</b>。以 <b>VGGT</b> 为代表的几何 Transformer 从常规透视图像中学到了扎实的三维先验，而世界模型往往需要 <b>360° 全景视野</b>。我们没有从头重训模型，而是修正了其底层隐含的针孔相机假设，仅通过轻量适配便将透视三维先验迁移至全景空间。这段探索也让我更加确信：<b class="ink">世界模型应当建立在真实的几何结构之上，而非仅靠视频表观。</b></p>
+            </div>
+            <div class="paper">
+              <div class="thumb"><img src="assets/prism.jpg" alt=""></div>
+              <div class="body">
+                <div class="venue"><b>World models</b><span lang="en">Industry project</span><span lang="zh">工业界项目</span></div>
+                <div class="title"><i>PRISM</i>: Adapting Geometric Transformers from Perspective to Panorama</div>
+                <div class="authors"><span lang="en">Built on VGGT · panoramic 3D geometry for world models</span><span lang="zh">基于 VGGT · 面向世界模型的全景三维几何适配</span></div>
+                <div class="tldr"><span lang="en">Corrects VGGT's implicit pinhole assumption so perspective 3D priors transfer to 360° panoramas with minimal adaptation.</span><span lang="zh">修正底层隐含的针孔相机假设，通过轻量适配将透视三维先验迁移至 360° 全景空间。</span></div>
+                <div class="links"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="stage" id="vlm">
+            <h3><span class="num">05</span><span>3D VLM</span><small lang="en">our question</small><small lang="zh">我们的问题</small></h3>
+            <div class="prose">
+              <p lang="en">Returning to multimodal LLMs, we asked a different question. Video LLMs increasingly rely on external depth inputs, point clouds, and heavy 3D encoders, <b>but are those modules truly necessary at inference time?</b> In <b>3D-IDE</b>, we took the opposite route: <b class="ink">use geometry strictly as a teacher during training</b>, and let spatial awareness emerge internally within a standard RGB video LLM (<i>LLaVA-Next-Video</i> with a <b>Qwen2-7B</b> backbone). Removing test-time 3D dependencies improved spatial grounding accuracy while running <b>more than twice as fast</b>.</p>
+              <p lang="zh">回到多模态大模型领域后，我们提出了一个反向问题。现有的视频大模型普遍依赖外接深度输入或沉重的三维编码器，<b>但推理阶段真的必须保留这些模块吗？</b> 在 <b>3D-IDE</b> 中，我们尝试了另一条路径：<b class="ink">让几何信息仅在训练阶段充当监督信号</b>，促使纯 RGB 视频大模型（<i>LLaVA-Next-Video</i> 架构，<b>Qwen2-7B</b> 基座）在内部自发形成隐式的三维空间感知。去除推理时的三维外挂后，模型不仅空间定位更准，推理速度也<b>提升了一倍以上</b>。</p>
+            </div>
+            <div class="paper">
+              <div class="thumb"><img src="assets/3d-ide.jpg" alt=""></div>
+              <div class="body">
+                <div class="venue pub"><b>CVPR 2026</b></div>
+                <div class="title"><i>3D-IDE</i>: 3D Implicit Depth Emergent</div>
+                <div class="authors">Chushan Zhang, <b>Ruihan Lu</b>, Jinguang Tong, Yikai Wang, Hongdong Li</div>
+                <div class="tldr"><span lang="en">Uses geometry only as training supervision; an RGB-only Qwen2-7B video LLM grounds 3D more accurately at over 2× speed.</span><span lang="zh">几何仅在训练阶段提供监督；纯 RGB 输入的 Qwen2-7B 视频大模型定位更准，推理快一倍以上。</span></div>
+                <div class="links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_3D-IDE_3D_Implicit_Depth_Emergent_CVPR_2026_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ChushanZhang/3D-IDE" target="_blank" rel="noopener">Code</a><a href="https://chushanzhang.github.io/3D-IDE/" target="_blank" rel="noopener">Project</a></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="stage" id="robots">
+            <h3><span class="num">06</span><span><span lang="en">Robots</span><span lang="zh">机器人</span></span><small lang="en">where I am now</small><small lang="zh">现在</small></h3>
+            <div class="prose">
+              <p lang="en">Once a model can perceive space, the next step is physical action, and this is where my earlier threads finally meet. At FutureVerse, we steered video generation with camera motion, which was already an <i>action</i> in all but name. In 3D-IDE, we let geometry teach a model during training and then took it away at inference. A robot needs both. A chunked VLA policy looks once and then carries out several steps, while its own actions keep moving the very objects it is reasoning about: by the middle of a chunk, its picture of the scene is already out of date. In <b>EvoScene-VLA</b>, we let the action decoder <b class="ink">imagine how the scene will change as it acts</b>. It denoises actions together with future scene states, carries its final belief into the next control call, and corrects that belief once a new observation arrives. Just as in 3D-IDE, the geometric teachers appear only in training and are removed at deployment.</p>
+              <p lang="zh">当模型能够理解三维空间，下一步自然是走向物理交互，而我之前的几条线索也在这里汇合。在 FutureVerse 时，我们用镜头运动去控制视频生成，那其实已经是一种还没被叫作“action”的动作；在 3D-IDE 中，我们让几何只在训练时充当老师，推理时再把它拿掉。机器人两者都需要。分块执行的 VLA 策略看一眼就连续执行好几步，而它自己的动作正不断改变着它所推理的那些物体：执行到一半，它脑中的场景就已经过时了。在 <b>EvoScene-VLA</b> 中，我们让动作解码器<b class="ink">在行动的同时想象场景将如何变化</b>：把动作与未来场景状态一起去噪，把最终的场景判断带入下一次控制调用，并在新观测到来时加以校正。和 3D-IDE 一样，几何老师只在训练中出现，部署时便被移除。</p>
+            </div>
+            <div class="paper">
+              <div class="thumb fit"><img src="assets/evoscene.jpg" alt=""></div>
+              <div class="body">
+                <div class="venue"><b>ICLR 2027</b><span lang="en">Under review</span><span lang="zh">在审</span></div>
+                <div class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</div>
+                <div class="authors"><span lang="en">Chunked VLA · scene tokens · joint flow matching</span><span lang="zh">分块 VLA · 场景 token · 联合流匹配</span></div>
+                <div class="tldr"><span lang="en">Co-denoises actions and future scene states and carries the scene belief across control calls; +2.4 on RoboTwin and +3.8 on LIBERO over LingBot-VLA.</span><span lang="zh">动作与未来场景状态联合去噪，并跨控制调用传递场景判断；在 RoboTwin 与 LIBERO 上分别超越 LingBot-VLA 2.4 和 3.8 个百分点。</span></div>
+                <div class="links"><a href="https://openreview.net/forum?id=U3vf5yLJ0X" target="_blank" rel="noopener">Paper</a></div>
+              </div>
+            </div>
+            <div class="prose">
+              <p lang="en">Alongside my PhD research, I also build applied systems in industry, and <b>Yanshi (偃师)</b>, our extension of the open-source <a href="https://github.com/SpatiaOS/Procedura" target="_blank" rel="noopener">Procedura</a>, brings my journey back to that first <b>6-DoF robotic arm</b>. Given <b>a single reference image and a short prompt</b>, an agentic pipeline designs an <b>assemblable CAD robot</b> complete with joints, motors, and fasteners, then evaluates it in <b>MuJoCo</b> to verify that <b class="ink">its own actuators can drive stable locomotion.</b></p>
+              <p lang="zh">在博士课题之外，我也持续在工业界构建实际系统；目前正在推进的 <b>偃师（Yanshi）</b>基于开源项目 <a href="https://github.com/SpatiaOS/Procedura" target="_blank" rel="noopener">Procedura</a> 扩展而来，恰好与本科那台<b>六轴机械臂</b>形成了呼应。只需输入<b>一张参考图与一句描述</b>，多智能体系统便会设计出包含关节、电机与紧固件的<b>可装配 CAD 机械结构</b>，并直接送入 <b>MuJoCo</b> 物理仿真，<b class="ink">验证它能否依靠自身电机真正行走。</b></p>
+            </div>
+            <div class="paper">
+              <div class="thumb"><img src="assets/yanshi/cover.jpg" alt=""></div>
+              <div class="body">
+                <div class="venue"><b>Agentic system</b><span lang="en">In progress</span><span lang="zh">进行中</span></div>
+                <div class="title"><i>Yanshi</i> (偃师): From a Reference Image to a Robot That Moves</div>
+                <div class="authors"><span lang="en">Built on Procedura · reference image → assemblable CAD → MuJoCo</span><span lang="zh">基于 Procedura · 参考图 → 可装配 CAD → MuJoCo 物理仿真</span></div>
+                <div class="tldr"><span lang="en">Generates collision-free articulated CAD with motors and fasteners, verified through actuator-driven locomotion in MuJoCo.</span><span lang="zh">生成带电机与紧固件的无干涉可动 CAD 结构，并在 MuJoCo 中验证电机驱动步态。</span></div>
+                <div class="links"><a href="yanshi.html">Project</a></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+      <section class="chapter" id="sideb" style="--c:var(--sage)">
+        <div class="kicker"><span class="dot"></span><span lang="en">Side B</span><span lang="zh">B 面</span></div>
+        <h2><span lang="en">Beyond the work</span><span lang="zh">工作之外</span></h2>
+        <div class="prose">
+          <p lang="en">Thank you for reading this far; I hope you have enjoyed what you've seen. Beyond all the work above, I am also a photographer in my own time. Here are some of my favorite shots, and now and then I will share the films, music, and even poems I love. Welcome to my <b>Side B</b>.</p>
+          <p lang="zh">感谢你看到这里，希望目前看到的内容让你满意。在上述所有工作之外，我还是一名个人摄影师。这里是一些我喜欢的作品，有时我也会在这里分享喜欢的电影、音乐，甚至是诗歌。欢迎来到我的 <b>B 面</b>。</p>
+        </div>
+        <a class="more" href="side-b.html"><span lang="en">Step into Side B</span><span lang="zh">走进我的 B 面</span><span class="arrow" aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+  </div>
+
+  <footer class="site-foot">
+    <span><span lang="en">Happy to talk medical AI, 3D, robots, or whisky.</span><span lang="zh">欢迎交流医疗 AI、三维视觉、机器人，或者威士忌。</span></span>
+    <span class="fine">© <span id="yr"></span> Ruihan Lu</span>
+  </footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
