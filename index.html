@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261212j">
+<link rel="stylesheet" href="assets/site.css?v=20261212k">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
 </head>
 <body>
@@ -101,25 +101,26 @@
         <div class="sec-head">
           <h2><span lang="en">Recent work</span><span lang="zh">近期工作</span></h2>
         </div>
-        <article class="recent">
+        <div class="paper">
           <div class="thumb fit"><img src="assets/ctales.jpg" alt=""></div>
           <div class="body">
-            <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
-            <h3 class="title"><i>CTales</i>: A Multi-Region CT Dataset for Grounded Clinical Findings</h3>
-            <p class="tldr"><span lang="en">While annotating <b>CT-Lesion</b>, we found that clinical reports are selective: when a scan shows both a tumor and a cyst, the report often mentions only the tumor. So we map each report sentence to the 3D region it describes, so every finding a Medical VLM writes can be checked against the image.</span><span lang="zh">标注 <b>CT-Lesion</b> 时我们发现，临床报告天生有取舍：同一张片子里有肿瘤和囊肿，报告往往只写肿瘤。于是我们把报告里的每一句对应到它所说的 3D 区域，让 Medical VLM 写下的每句结论都能在影像里找到依据。</span></p>
-            <a class="more" href="about.html#medical"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span><span class="arrow" aria-hidden="true">→</span></a>
+            <div class="venue review"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
+            <div class="title"><i>CTales</i>: A Multi-Region CT Dataset for Grounded Clinical Findings</div>
+            <div class="authors"><span lang="en">Sentence-level 3D grounding · report-region links · 3D CT</span><span lang="zh">句子级 3D grounding · 报告与区域对应 · 3D CT</span></div>
+            <div class="tldr"><span lang="en">Reports leave findings out, so text alone can't grade a model. We link each report sentence to its 3D region, so every finding can be checked against the image.</span><span lang="zh">临床报告天生有取舍，只比文字看不出模型到底看见了什么。我们把报告里的每一句对应到它所说的 3D 区域，让每句结论都能在影像里核对。</span></div>
+            <div class="links"><a href="about.html#medical"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
           </div>
-        </article>
-        <article class="recent">
+        </div>
+        <div class="paper">
           <div class="thumb fit"><img src="assets/evoscene.jpg" alt=""></div>
           <div class="body">
-            <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
-            <h3 class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</h3>
-            <p class="tldr"><span lang="en">A chunked VLA looks once and then acts for several steps, so its judgment of the scene goes stale mid-chunk. We let the action expert predict how the scene will change while it generates actions, and carry that state into the next decision; 3D supervision is used only in training.</span><span lang="zh">分块执行的 VLA 看一眼画面就连续执行好几步，动作才过半，对场景的判断就已经过时。我们让 action expert 在生成动作的同时预测场景将如何变化，并把它带入下一次决策；3D 监督只在训练时使用。</span></p>
-            <div class="links"><a href="https://openreview.net/forum?id=U3vf5yLJ0X" target="_blank" rel="noopener">Paper</a></div>
-            <a class="more" href="about.html#vla"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span><span class="arrow" aria-hidden="true">→</span></a>
+            <div class="venue review"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
+            <div class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</div>
+            <div class="authors"><span lang="en">Chunked VLA · scene tokens · joint flow matching</span><span lang="zh">chunked VLA · scene token · joint flow matching</span></div>
+            <div class="tldr"><span lang="en">A chunked VLA's view of the scene goes stale mid-chunk. We let the action expert predict how the scene will change and pass that state to the next decision.</span><span lang="zh">分块执行的 VLA 看一眼就连续执行好几步，对场景的判断很快过时。我们让 action expert 同时预测场景的变化，并把它带入下一次决策。</span></div>
+            <div class="links"><a href="https://openreview.net/forum?id=U3vf5yLJ0X" target="_blank" rel="noopener">Paper</a><a href="about.html#vla"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
           </div>
-        </article>
+        </div>
       </section>
 
       <section class="sec" id="publications" style="--c:var(--accent)">
@@ -231,6 +232,6 @@
     <span class="fine">© <span id="yr"></span> Ruihan Lu</span>
   </footer>
 </div>
-<script src="assets/site.js?v=20261212j"></script>
+<script src="assets/site.js?v=20261212k"></script>
 </body>
 </html>
