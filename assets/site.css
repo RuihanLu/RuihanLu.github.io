@@ -180,14 +180,14 @@ html[lang="zh"] .tile .tldr{line-height:1.7;height:calc(1.7em * 3)}
 /* ---------- awards ---------- */
 .news{list-style:none;margin:0;padding:0}
 .solo .news{border-top:1px solid var(--rule)}
-.news li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
-.news .yr{font-size:14px;font-weight:600;letter-spacing:.05em;color:var(--c);font-variant-numeric:tabular-nums}
+.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+.news .yr{font-size:14px;font-weight:600;letter-spacing:.03em;white-space:nowrap;color:var(--c);font-variant-numeric:tabular-nums}
 .news p{font-size:16.5px;line-height:1.65;color:var(--body)}
 .news b{font-weight:600;color:var(--text)}
 .news .nw{white-space:nowrap}
 .news .em{margin-left:.35em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 @media (max-width:719px){
-  .news li{grid-template-columns:46px minmax(0,1fr);gap:14px;padding:16px 0}
+  .news li{grid-template-columns:70px minmax(0,1fr);gap:12px;padding:16px 0} .news .yr{font-size:13px}
   .news p{font-size:16px}
 }
 
@@ -246,6 +246,7 @@ html[lang="zh"] .kicker{letter-spacing:.14em}
 .prose b{font-weight:600;color:var(--text)}
 .prose b.ink{color:var(--c);background:linear-gradient(transparent 64%,color-mix(in srgb,var(--c) 13%,transparent) 64%);padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .chapter > .paper{margin-top:32px}
+.chapter > .paper + .prose{margin-top:32px}
 
 .stages{margin-top:40px}
 .stage{padding:40px 0;border-top:1px solid var(--rule);scroll-margin-top:12px}
@@ -336,13 +337,17 @@ html[lang="zh"] .recent .title{line-height:1.45}
 .news + .more{margin-top:20px}
 .recent + .recent{margin-top:16px}
 .recent .title i{font-style:normal;font-weight:500}
+.recent{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center;padding:12px 28px 12px 12px}
+.recent .thumb{width:100%;height:auto;aspect-ratio:4/3}
+.recent .body{min-width:0;padding:12px 0 14px}
+@media (max-width:1079px){ .recent{grid-template-columns:220px minmax(0,1fr);gap:22px} }
+@media (max-width:719px){ .recent{grid-template-columns:1fr;gap:12px;padding:10px 10px 16px} .recent .thumb{aspect-ratio:16/10} .recent .body{padding:0 8px} }
+
 
 /* Single-column page (news.html) */
 .solo{max-width:780px;margin:0 auto;padding-top:48px}
 .solo .news{margin-top:36px}
-.solo .news li{grid-template-columns:96px minmax(0,1fr)}
-.solo .news .yr{letter-spacing:.03em;white-space:nowrap}
-@media (max-width:719px){ .solo{padding-top:32px} .solo .news li{grid-template-columns:70px minmax(0,1fr);gap:12px} .solo .news .yr{font-size:13px} }
+@media (max-width:719px){ .solo{padding-top:32px} }
 
 /* Side B page */
 .sideb{max-width:1040px;margin:0 auto;padding-top:48px}
@@ -383,3 +388,13 @@ html[lang="zh"] .recent .title{line-height:1.45}
 .films + .sb-note{margin-top:24px}
 @media (max-width:1079px){ .films{grid-template-columns:repeat(4,minmax(0,1fr))} }
 @media (max-width:719px){ .films{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px} }
+
+/* ---------- line breaking: no lonely words at the end of a paragraph ---------- */
+html[lang="en"] :is(p,li,.tldr,.authors,.welcome,.sec-note,figcaption){text-wrap:pretty}
+h1,h2,h3,.title{text-wrap:balance}
+
+/* About: cards share the text column's width */
+.chapter .paper{max-width:690px;--tw:250px;--h:206px;gap:24px}
+@media (max-width:719px){ .chapter .paper{--tw:100%} }
+
+.nw{white-space:nowrap}

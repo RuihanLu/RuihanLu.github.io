@@ -66,3 +66,53 @@
 document.querySelectorAll('.flip').forEach((b) => {
   b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')));
 });
+
+// Keep the end of each paragraph together, so no line ends with one to three
+// lonely characters (Chinese) or a single word (English).
+(() => {
+  const sel = 'p, li, .tldr, .authors, .title, h1, h2, h3, figcaption';
+  const cjk = /[㐀-鿿]/;
+  function lastText(el) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+    });
+    let n = null;
+    while (w.nextNode()) n = w.currentNode;
+    return n;
+  }
+  function glue(node) {
+    const t = node.data.replace(/\s+$/, '');
+    if (cjk.test(t)) {
+      // the last four characters, plus any closing punctuation, stay on one line
+      const m = t.match(/(?:[㐀-鿿A-Za-z0-9][^㐀-鿿A-Za-z0-9]*){1,4}$/);
+      if (!m) return;
+      if (m[0].length >= t.trim().length) {
+        // the last text is short (e.g. " 录用。" after a bold name): keep it with the word before it
+        const prev = node.previousSibling;
+        if (prev && prev.nodeType === 1 && prev.textContent.length <= 16) {
+          const span = document.createElement('span');
+          span.className = 'nw';
+          prev.before(span);
+          span.append(prev, node);
+        }
+        return;
+      }
+      const keep = node.splitText(t.length - m[0].length);
+      const span = document.createElement('span');
+      span.className = 'nw';
+      keep.replaceWith(span);
+      span.appendChild(keep);
+    } else {
+      // the last two words stay on one line
+      const i = t.lastIndexOf(' ');
+      if (i > 0 && t.length - i < 24) node.data = t.slice(0, i) + ' ' + t.slice(i + 1) + node.data.slice(t.length);
+    }
+  }
+  for (const el of document.querySelectorAll(sel)) {
+    if (el.closest('nav, .toc, .site-nav') || el.querySelector('p, li')) continue;
+    for (const part of el.querySelectorAll(':scope > [lang]').length ? el.querySelectorAll(':scope > [lang]') : [el]) {
+      const n = lastText(part);
+      if (n) glue(n);
+    }
+  }
+})();

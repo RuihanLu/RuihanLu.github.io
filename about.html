@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261211h">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="site-head">
-    <a class="brand" href="index.html">Ruihan Lu</a>
+    <a class="brand" href="index.html">All about Ruihan Lu</a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html"><span lang="en">Home</span><span lang="zh">主页</span></a>
       <a href="index.html#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
@@ -45,7 +45,9 @@
       <a class="sub" href="#splatting"><span class="num">03</span><span>3DGS</span></a>
       <a class="sub" href="#futureverse"><span class="num">04</span><span>Diffusion, World Model and Pano</span></a>
       <a class="sub" href="#vlm"><span class="num">05</span><span>3D VLM</span></a>
-      <a class="sub" href="#robots"><span class="num">06</span><span><span lang="en">Robots</span><span lang="zh">机器人</span></span></a>
+      <a class="sub" href="#vla"><span class="num">06</span><span>VLA</span></a>
+      <a class="sub" href="#robots"><span class="num">07</span><span><span lang="en">Robots</span><span lang="zh">机器人</span></span></a>
+      <a class="sub" href="#next"><span class="num">08</span><span><span lang="en">To be continued</span><span lang="zh">未完待续</span></span></a>
       <a href="#sideb"><span lang="en">Side B</span><span lang="zh">B 面</span></a>
     </aside>
 
@@ -54,24 +56,24 @@
         <h1 class="in"><span lang="en">More about me</span><span lang="zh">关于我</span></h1>
         <p class="tagline in d1">
           <span lang="en"><span class="day">Medical VLMs by day</span>, <span class="night">3D &amp; robots by&nbsp;night.</span></span>
-          <span lang="zh"><span class="day">白天研究医疗 VLM</span>，<span class="night">夜晚探索 3D 与机器人。</span></span>
+          <span lang="zh"><span class="day">白天做医疗 VLM</span>，<span class="night">夜晚研究 3D 与机器人。</span></span>
         </p>
-        <p class="welcome in d2"><span lang="en">Glad you want to know more about me. If we ever get the chance to meet, a glass of single malt whisky is on me.</span><span lang="zh">很高兴你想多了解我一些。如果有机会见面，我请你喝一杯单一麦芽威士忌。</span></p>
+        <p class="welcome in d2"><span lang="en">Glad you clicked through to hear the whole story. Most of what's here is how I think about research, and the paths behind the work that never made it into the papers. If we ever meet in person, a glass of single cask whisky is on me.</span><span lang="zh">很高兴你愿意点进来，听听完整的故事。这里记录的大多是我做研究时的思考，和那些没有写进论文里的来路。以后要是有机会线下碰面，我请你喝一杯单桶威士忌。</span></p>
       </header>
 
       <section class="chapter" id="medical" style="--c:var(--accent)">
         <div class="kicker"><span class="dot"></span><span lang="en">The main line · PhD</span><span lang="zh">主线 · 博士研究</span></div>
-        <h2><span lang="en">Teaching models to read scans like radiologists</span><span lang="zh">让模型像放射科医生一样读片</span></h2>
+        <h2>Unlabeled Truth</h2>
         <div class="prose">
           <div lang="en">
-            <p>My PhD focuses on <b>medical vision-language models</b>, with a particular emphasis on <b class="ink">3D visual grounding</b>. A model can produce a fluent, clinically plausible CT report and still mislocate the abnormality in 3D space. Matching a radiologist's phrasing does not prove that the model found the right lesion.</p>
-            <p>Clinical reports are also inherently selective. A scan may contain both a tumor and a benign cyst, while the report records only the tumor. Under text-only evaluation, a model that overlooks the cyst appears accurate, whereas one that identifies it is <b>penalized as hallucinating</b>. Text alone cannot distinguish a true visual finding from a fabricated one.</p>
-            <p>We therefore returned to the image itself. <b>CT-Lesion</b> provides voxel-level annotations from seven radiologists for every visible lesion across brain, chest, and abdomen, regardless of whether it appears in the report. Building on this dataset, we aligned report sentences with the <b>exact 3D regions</b> they describe <i>(under review)</i>. This foundation opens up the problem I care about most: grounding every generated statement in volumetric evidence, and catching unsupported claims before they reach a clinician. My goal is <b class="ink">a model that can point to everything it says, and admits when it cannot.</b></p>
+            <p>My PhD is on Medical VLMs, specifically <b class="ink">grounding</b> in 3D CT. Put simply, when a model writes down a lesion in its report, it should also be able to point to where that lesion is in the 3D scan.</p>
+            <p>CT report generation models can already write reports that read a lot like a doctor's: the terms are right and the structure is complete. But take the lesions they describe back to the scan, and the locations often don't line up; sometimes there is no lesion at that spot at all. A report with the right words does not mean the model actually found that lesion among hundreds of slices. That is why I started from grounding: from the text alone, we can't tell what the model actually saw.</p>
+            <p>To do grounding, we first need to know exactly where each lesion is in the scan. So we built <b>CT-Lesion</b>: seven radiologists went through 500 brain, chest, and abdomen CTs slice by slice and delineated every lesion across 28 types, which took more than 1,600 hours.</p>
           </div>
           <div lang="zh">
-            <p>我的博士研究聚焦于<b>医疗视觉-语言模型</b>，核心关注点是<b class="ink">三维视觉定位（3D Grounding）</b>。现有的 CT 模型即便能生成行文流畅的诊断报告，也未必在三维体数据中找准了病变位置。文字与医生报告吻合，并不能证明模型真正看对了病灶。</p>
-            <p>另一方面，临床报告本身具有选择性。同一例影像中若同时存在肿瘤与良性囊肿，报告往往只记录关键的肿瘤。仅以文本作为评测标准时，漏检囊肿的模型会被判为准确，如实指出囊肿的模型反而会被<b>误判为幻觉</b>。单靠文本监督，无法区分真实的视觉发现与语言臆测。</p>
-            <p>因此我们回到影像本身。在 <b>CT-Lesion</b> 中，七位放射科医生逐层勾画了脑、胸、腹 CT 中的<b>全部可见病灶</b>，无论报告是否提及。在此基础上，我们进一步将报告中的每一句描述关联到对应的<b>三维解剖与病灶区域</b>（论文在审）。有了完整的视觉真值与图文对齐数据，下一步正是我最期待的方向：让模型生成的每一句结论都有据可查，并在临床阅片前识别、拦截缺乏影像支撑的幻觉。我希望做出的模型，<b class="ink">所说的每一句话都能在影像中指出依据，无法确认时便坦诚存疑。</b></p>
+            <p>我的博士课题是 Medical VLM，具体做的是 3D CT 上的 <b class="ink">grounding</b>。简单说，模型在报告里写下一处病灶时，要能同时在 3D 影像里指出它的位置。</p>
+            <p>现在的 CT 报告生成模型，已经能写出很像医生的报告，用词准确，结构也完整。但把报告里描述的病灶拿回影像里去找，常常会发现位置对不上，有时影像里那个位置根本没有病灶。报告的文字写对了，不代表模型真的在几百层切片里找到了那个病灶。这也是我选择从定位入手的原因：只看文字，我们没法知道模型到底看见了什么。</p>
+            <p>要做定位，先得知道病灶在影像里的确切位置。所以我们做了 <b>CT-Lesion</b>：七位放射科医生在 500 例脑、胸、腹 CT 上，逐层勾画出全部 28 类病灶，前后花了 1600 多个小时。</p>
           </div>
         </div>
         <div class="paper">
@@ -80,52 +82,110 @@
             <div class="venue pub"><b>NeurIPS 2026</b></div>
             <div class="title"><i>CT-Lesion</i>: A Multi-Region CT Dataset for Co-existing Lesion Segmentation and Detection</div>
             <div class="authors"><b>Ruihan Lu*</b>, Leiqiang Pan*, Shijie Wang, Dingyi Zhang, Jianjun Shen, Xin Yu</div>
-            <div class="tldr"><span lang="en">500 brain, chest, and abdomen CTs with voxel-level annotations by seven radiologists across 28 co-existing lesion types.</span><span lang="zh">500 例脑、胸、腹临床 CT，由七位放射科医生逐层标注全部 28 类共存病灶。</span></div>
+            <div class="tldr"><span lang="en">500 brain, chest, and abdomen CTs in which seven radiologists spent 1,600+ hours delineating every lesion, slice by slice, across 28 co-existing types.</span><span lang="zh">涵盖脑、胸、腹的 500 例临床 3D CT，七位放射科医生耗时 1600 余小时逐层勾画全部 28 类共存病灶。</span></div>
             <div class="links"><a href="https://openreview.net/forum?id=7utEDwCdTe" target="_blank" rel="noopener">Paper</a><a href="https://huggingface.co/datasets/RyannLu/CT-Lesion" target="_blank" rel="noopener">Dataset</a></div>
+          </div>
+        </div>
+        <div class="prose">
+          <div lang="en">
+            <p>Once the annotation was done, we put the radiologists' masks side by side with the original clinical reports for the same scans, and found something we had not expected: many lesions that were clearly visible in the scans were never mentioned in the reports. When a scan showed both a tumor and a benign cyst, the report often mentioned only the tumor. This is not carelessness on the doctors' part. Clinical reports are written for diagnosis and treatment, so they record what matters right now, not everything in the image.</p>
+            <p>This made me look again at how we evaluate these models. Most work treats the clinical report as the ground truth and compares the model's output against its text. But if the report already leaves out some lesions, a model that misses the cyst can get a perfect score, while a model that honestly reports it gets marked wrong. As long as the ground truth is text, we can't tell whether a sentence the model wrote came from the image or was made up. The only thing that can serve as ground truth is the image itself.</p>
+            <p>And in medicine this matters far more. When a general VLM gets a sentence wrong, the cost is usually small. In the clinic, one missed lesion or one made-up finding can carry through diagnosis and treatment and turn into a much more serious mistake. So Medical VLMs need much stricter evaluation than they get today: not whether a report reads like a doctor wrote it, but a sentence-by-sentence check that everything it says is actually there in the image.</p>
+            <p>To check sentence by sentence, we first have to connect the report to the image. In <b>CTales</b>, building on CT-Lesion, we map each sentence in a report to the 3D region it describes: which organ and which lesion it is talking about, and where each of them sits in the scan. That way every sentence has a location it can be checked against, and lesions the report never mentions are still kept in the image annotations. This work is currently under review.</p>
+          </div>
+          <div lang="zh">
+            <p>标注完成后，我们把医生勾出的病灶和这些 CT 原本的临床报告放在一起对照，发现了一件之前没有想到的事：很多在影像里清楚可见的病灶，报告里根本没有写。一张片子里同时有肿瘤和一个良性囊肿，报告往往只写了肿瘤。这并不是医生的疏忽。临床报告本来就是为诊疗写的，医生写的是当下要紧的发现，而不是影像里的全部。</p>
+            <p>这让我重新审视现在的评测方式。大多数工作把临床报告当作标准答案，用文字去比对模型的输出。可如果报告本身就漏掉了一部分病灶，那么没看到囊肿的模型可以拿满分，如实写出囊肿的模型反而会被判错。只要标准答案是文字，我们就分不清模型写下的一句话，是从影像里看到的，还是编出来的。能当标准答案的，只有影像本身。</p>
+            <p>而这件事在医疗上格外要紧。一般的 VLM 说错一句话，代价通常不大；但在临床上，报告里漏掉的一个病灶、凭空写出的一处异常，都可能顺着诊断和治疗一路传下去，变成更严重的错误。所以对 Medical VLM，评测必须比现在严格得多：不能只看报告读起来像不像医生写的，而要逐句核对，它说的每一处，影像里是否真的存在。</p>
+            <p>要逐句核对，就得先把报告和影像连起来。在 <b>CTales</b> 里，我们在 CT-Lesion 的基础上，把报告里的每一句描述，对应到它所说的 3D 区域：这一句说的是哪个器官、哪个病灶，它们在影像里分别是哪一片区域。这样，报告里的每一句话都有了可以核对的位置；报告没有写到的病灶，也仍然保留在影像的标注里。这项工作目前还在审稿中。</p>
+          </div>
+        </div>
+        <div class="paper">
+          <div class="thumb fit"><img src="assets/ctales.jpg" alt=""></div>
+          <div class="body">
+            <div class="venue"><b>CVPR 2027</b><span lang="en">Under review</span><span lang="zh">在审</span></div>
+            <div class="title"><i>CTales</i>: A Multi-Region CT Dataset for Grounded Clinical Findings</div>
+            <div class="authors"><span lang="en">Sentence-level 3D grounding · report–region links · 3D CT</span><span lang="zh">句子级 3D grounding · 报告与区域对应 · 3D CT</span></div>
+            <div class="tldr"><span lang="en">Links each report sentence to the 3D region it describes, so every finding a Medical VLM writes can be checked against the image.</span><span lang="zh">把报告里的每一句描述对应到它所说的 3D 区域，让 Medical VLM 写下的每句结论都能在影像里核对。</span></div>
+            <div class="links"></div>
+          </div>
+        </div>
+        <div class="prose">
+          <div lang="en">
+            <p>With these two layers of data, the next step is the one I most want to take: have the model, as it writes each conclusion in a report, also give the evidence for it in the image. Then what the model says can be checked sentence by sentence, and any sentence without image evidence can be flagged before a doctor reads it. This part is not finished yet; once it is, I'll be glad to share it here.</p>
+          </div>
+          <div lang="zh">
+            <p>有了这两层数据，我最想做的是下一步：让模型在生成报告时，每写下一句结论，都同时给出它在影像里的依据。这样，模型说的话就可以逐句核对，找不到影像依据的句子，可以在医生读到之前先被标出来。这部分工作还未完成，等完成后，我很乐意将它们分享出来。</p>
           </div>
         </div>
       </section>
 
       <section class="chapter" id="sidequest" style="--c:var(--amber)">
         <div class="kicker"><span class="dot"></span><span lang="en">The side quest · after hours</span><span lang="zh">支线 · 课题之外</span></div>
-        <h2><span lang="en">A long road through 3D, one glass at a time</span><span lang="zh">一路走过的 3D，和那些带着麦芽香的夜晚</span></h2>
+        <h2><span lang="en">The road through 3D, and evenings that smelled of malt</span><span lang="zh">一路走过的 3D，和那些带着麦芽香的夜晚</span></h2>
         <div class="prose">
-          <p lang="en">3D vision was never my assigned topic, yet I keep returning to it. Along the way it brought close friends and late evenings debating geometry, rendering, and space in a room filled with the malty scent of whisky. Some of those conversations grew into papers, and many more into engineering projects. Several projects were built in industry and cannot be open-sourced, so I share them here briefly through images and notes. If any of them interests you, feel free to <a class="cta" href="mailto:Ruihan.Lu@uq.edu.au">email me</a>.</p>
-          <p lang="zh">三维视觉并非我的既定课题，却是我始终放不下的兴趣。这一路结识了许多志同道合的朋友，也有许多夜晚，在充满威士忌麦芽香气的房间里，一起讨论几何、渲染与空间表达。其中一些讨论沉淀成了论文，更多的则做成了实际系统。部分项目完成于工业界，不便开源，这里仅以图文略作记录；若有你感兴趣的方向，欢迎<a class="cta" href="mailto:Ruihan.Lu@uq.edu.au">来信交流</a>。</p>
+          <div lang="en">
+            <p>3D was never my assigned topic, but I keep running into it. From tuning a robot arm as an undergrad intern, to NeRF and 3D Gaussian Splatting, then 3D VLMs and robots, I have been using different methods to answer the same kind of question: how should a model represent, understand, and act in 3D space? I have always felt that 3D is tied to the real world more directly than 2D. An image is only a projection of the world onto a camera. From images, a model can learn what something looks like, but not necessarily where it is, how far away it is, what is blocking it, or what your hand will hit if you reach for it. If all you need is to describe a picture, not knowing these is fine. But as soon as you want to do something to the world, even just nudge the cup on the table aside, they become the problem itself: where is the cup, where should the hand go, and what will show up behind it once it moves? These questions can only be answered back in 3D.</p>
+            <p>Luckily, I didn't have to think about them alone. Along the way I met some friends I got along with very well, and on many evenings we sat in a room that smelled of whisky malt, arguing about depth, rendering, and how to represent space. Some of those conversations later became papers; others became projects that actually run. Some projects were done at companies or during internships and can't be open-sourced, so here I only show a few images and note how each one came about.</p>
+          </div>
+          <div lang="zh">
+            <p>3D 视觉不是我的规定课题，但我和它却总相逢。从本科实习时调试机械臂开始，到 NeRF、3D Gaussian Splatting，再到 3D VLM 和机器人，我一直在用不同的方法，回答同一类问题：模型怎样表示、理解和操作 3D 空间。我一直觉得，3D 和现实世界的联系比二维更直接。图像只是世界在相机上的一个投影，模型从图像里可以学会一样东西长什么样，却不一定知道它在哪里、离我们多远、被什么挡住、伸手过去会碰到什么。如果只是描述一张图片，不知道这些也没关系。可只要想对世界做点什么，哪怕只是把桌上的杯子挪开一点，这些就成了问题本身：杯子在哪里，手该伸到哪儿，挪开之后后面会露出什么。这些问题，只有放回 3D 里才能回答。</p>
+            <p>幸运的是，这些问题我并不需要一个人去想。在探索 3D 的这一路上认识了一些很投缘的朋友，很多个晚上，我们在满是威士忌麦芽香的房间里讨论深度、渲染和空间表示。有些讨论后来变成了论文，另一些变成了能跑起来的项目。一些项目是在公司或实习期间做的，没法开源，这里只放一些图片，简单记下每个项目的来龙去脉。</p>
+          </div>
         </div>
         <div class="stages">
 
           <section class="stage" id="arm">
-            <h3><span class="num">01</span><span><span lang="en">Robot arms</span><span lang="zh">机械臂</span></span><small lang="en">where it began</small><small lang="zh">起点</small></h3>
+            <h3><span class="num">01</span><span><span lang="en">Robot arms</span><span lang="zh">机械臂</span></span><small lang="en">where space began</small><small lang="zh">空间的起点</small></h3>
             <div class="prose">
-              <p lang="en">My interest began during my undergraduate internship at <b><a href="https://www.motus.com.cn" target="_blank" rel="noopener">Motus</a></b> in Wuhan. Working hands-on with a <b>6-DoF robotic arm</b> forced me to think concretely about poses, coordinate frames, and spatial geometry. That internship left no public demo, but it was where <b class="ink">3D shifted from abstract algebra into tangible space.</b></p>
-              <p lang="zh">一切始于本科在<b><a href="https://www.motus.com.cn" target="_blank" rel="noopener">武汉穆特科技</a></b>（Motus）的工程实习。亲手调试<b>六自由度机械臂</b>的经历，让我第一次必须在现实空间里严肃对待位姿、坐标系与几何变换。那段实习虽未留下公开展示的项目，却让我意识到<b class="ink">三维不只是纸面上的矩阵，而是真实的物理空间。</b></p>
+              <div lang="en">
+                <p>It all started with an engineering internship at <b><a href="https://www.motus.com.cn" target="_blank" rel="noopener">Motus</a></b> in Wuhan during my undergrad. It was the first time I tuned a 6-DoF robot platform with my own hands, and the first time I had to think hard about poses, coordinate frames, and where exactly a thing is in space. Those few months left nothing I could show, but my fascination with 3D space was sparked the moment the matrices on paper met real space.</p>
+              </div>
+              <div lang="zh">
+                <p>一切始于本科时在<b><a href="https://www.motus.com.cn" target="_blank" rel="noopener">武汉穆特科技</a></b>（Motus）做工程师实习。那是我第一次亲手调试六自由度机器人平台，也是第一次不得不认真琢磨位姿、坐标系，以及一样东西在空间里到底在哪儿。那几个月没留下什么能拿出来展示的成品，但对 3D 空间的着迷，就是在纸面矩阵和真实空间交织的瞬间迸发的。</p>
+              </div>
             </div>
           </section>
 
           <section class="stage" id="nerf">
-            <h3><span class="num">02</span><span>NeRF</span><small lang="en">scenes you can touch</small><small lang="zh">可交互的场景</small></h3>
+            <h3><span class="num">02</span><span>NeRF</span><small lang="en">can I reach in?</small><small lang="zh">能不能把手伸进去？</small></h3>
             <div class="prose">
-              <p lang="en">When NeRF represented scenes as continuous neural fields, my immediate curiosity was whether we could <b>reach in and manipulate objects</b> rather than only render new views. Building on Object-NeRF, we extracted an object from one reconstructed scene and composited it into another, moving a Minecraft block from a desk onto a chair in a real room with proper occlusion. Rough as that early prototype was, it clarified what draws me to 3D: <b class="ink">not passive viewing, but spatial interaction.</b></p>
-              <p lang="zh">NeRF 将三维场景表示为连续神经场后，我首先想到的不是单纯渲染新视角，而是<b>能否移动和编辑场景中的物体</b>。基于 Object-NeRF，我们将一个重建场景中的物体提取出来并合成到另一处真实室内场景中，同时保持正确的空间遮挡。这个早期原型虽然简朴，却让我明确了自己真正着迷的方向：<b class="ink">不只是观看三维场景，而是与它交互。</b></p>
+              <div lang="en">
+                <p>Later, during my master's at ANU, I got into 3D vision. It was a very different problem. When tuning the robot arm, space was given: the coordinate frames could be set up in advance, so the position of every joint could be computed. But if all you have is a few photos, where does space come from? NeRF gave one answer: from photos taken at several viewpoints, it rebuilds the whole scene as a continuous function. At the time, most attention was on novel view synthesis: give it a few photos, and it renders angles that were never captured. My first reaction was different. If the scene is already a function, can an object in it be taken out on its own and moved somewhere else?</p>
+                <p><b>Editable Object NeRF</b> started from that thought. Building on Object-NeRF, we separated an object from one reconstructed scene and placed it into another scene to re-render, for example moving a Minecraft block from a toy table onto a chair in a real room, with what's in front and behind still occluding correctly. Looking back, it is a rough little toy, but I still love it.</p>
+              </div>
+              <div lang="zh">
+                <p>后来在 ANU 读硕士时，我开始接触 3D 视觉。这是一个截然不同的问题：调试机械臂的时候，空间是现成的，坐标系可以事先定好，于是每个关节的位置都能算出来。可如果手里只有几张照片，空间要从哪里来？NeRF 给了一个答案：它从多个视角的照片里，把整个场景重建成一个连续的函数。那时大家的注意力大多在 novel view synthesis 上：给几张照片，就能渲染出从没拍过的角度。我的第一反应却不太一样。既然场景已经是一个函数，那么场景里的物体，能不能被单独拿出来，挪到别的地方去？</p>
+                <p><b>Editable Object NeRF</b> 就是从这个念头开始的。我们在 Object-NeRF 的基础上，把一个重建好的场景里的物体单独分离出来，再放进另一个场景里重新渲染，比如把玩具桌上的 Minecraft 方块，放到真实房间的椅子上，前后的遮挡关系也能对上。现在回头看，它是个很粗糙的小玩具，但我依然很喜欢它。</p>
+              </div>
             </div>
             <div class="paper">
               <div class="thumb"><img src="assets/editable-nerf.gif" alt=""></div>
               <div class="body">
                 <div class="venue"><b>NeRF</b><span lang="en">Personal project</span><span lang="zh">个人项目</span></div>
                 <div class="title"><i>Editable Object NeRF</i></div>
-                <div class="authors"><span lang="en">Cross-scene neural object compositing, built on Object-NeRF</span><span lang="zh">基于 Object-NeRF 的跨场景三维物体提取与合成</span></div>
-                <div class="tldr"><span lang="en">Extracts an object from one trained NeRF scene and composites it into another with consistent occlusion.</span><span lang="zh">将一个训练好的 NeRF 场景中的物体提取并合成至另一场景，保持正确的遮挡关系。</span></div>
+                <div class="authors"><span lang="en">Cross-scene object compositing, built on Object-NeRF</span><span lang="zh">基于 Object-NeRF 的跨场景物体迁移与合成</span></div>
+                <div class="tldr"><span lang="en">Separates an object from one NeRF scene and re-renders it in another real room, with occlusions still correct.</span><span lang="zh">把一个训练好的 NeRF 场景里的物体单独拎出来，放进另一个真实房间里重新渲染，前后遮挡照样成立。</span></div>
                 <div class="links"><a href="https://github.com/RuihanLu/EditableObjectNeRF" target="_blank" rel="noopener">Code</a></div>
               </div>
             </div>
           </section>
 
           <section class="stage" id="splatting">
-            <h3><span class="num">03</span><span>3DGS</span><small lang="en">who owns a scene?</small><small lang="zh">场景的归属</small></h3>
+            <h3><span class="num">03</span><span>3DGS</span><small lang="en">who owns a scene?</small><small lang="zh">一个场景属于谁？</small></h3>
             <div class="prose">
-              <p lang="en"><b>3D Gaussian Splatting</b> made reconstructed scenes lightweight and easy to distribute, raising an overlooked question: <b>how can we verify ownership of a 3D asset?</b> Watermarking Gaussians is nontrivial because altering a single pixel affects many overlapping primitives simultaneously. In <b>CopyRGaussian</b>, we designed a <b>global-local watermarking scheme</b> that withstands this coupling while preserving rendering fidelity, <b class="ink">keeping signatures invisible yet verifiable from any view.</b></p>
-              <p lang="zh"><b>3D Gaussian Splatting</b> 让三维资产变得轻量且易于传播，也引出了一个少有人触及的问题：<b>如何验证三维场景的版权归属？</b> 由于单个像素的渲染往往耦合了大量交叠的高斯图元，在其中嵌入水印并不容易。我们在 <b>CopyRGaussian</b> 中提出了<b>全局与局部结合的双层水印机制</b>，在保证渲染质量的同时抵御图元耦合干扰，<b class="ink">使版权信息肉眼不可见，却能从任意视角稳定提取。</b></p>
+              <div lang="en">
+                <p>Then 3D Gaussian Splatting arrived. All of a sudden 3D scenes were fast and light, easy to share like a photo. That made me think of a question nobody had seriously answered yet: if a 3D scene can be freely copied and passed around, how do you prove whose it is?</p>
+                <p>You can put a watermark straight onto an image, but a 3D scene is not that simple. In 3DGS, one pixel on screen is rendered from several overlapping Gaussians; changing one Gaussian affects many pixels at once, and from another viewpoint it affects a different set. The watermark has to hide inside these entangled Gaussians without hurting image quality, and it must still be readable when the scene is rendered from any viewpoint.</p>
+                <p>So we proposed <b>CopyRGaussian</b>, which handles this with two layers of watermark, one global and one local. The global layer is spread across the whole scene, so the copyright can be read when the full scene is rendered from any viewpoint. The local layer is hidden in each region of the scene, so it can still be read even if the scene is cropped and only part of it is taken. In the end, rendering quality is barely affected, and the watermark is invisible to the eye.</p>
+                <p>This was my first try at solving a research problem. My skills were limited then; I took a lot of detours, and the final solution still had quite a few problems. By the time I was able to fix them, other teams had already proposed better solutions. Anyway, a first try is always worth writing down.</p>
+              </div>
+              <div lang="zh">
+                <p>再后来，3D Gaussian Splatting 出现了。它让 3D 场景一下子变得又快又轻，像发张照片一样就能随手分享。这让我想到一个当时还没有人认真回答的问题：如果 3D 场景可以被随意复制和传播，要怎么证明它是谁的？</p>
+                <p>图片可以直接加水印，3D 场景却没那么简单。在 3DGS 里，屏幕上的一个像素，是好几个叠在一起的高斯球共同渲染出来的；改动其中一个高斯球，会同时影响很多像素，换一个视角，影响的又是另一批像素。水印既要藏进这些互相牵连的高斯球里，又不能让画面变差，还得保证从任意视角渲染出来都能读得出。</p>
+                <p>于是我们提出了 <b>CopyRGaussian</b>，用全局和局部两层水印来解决这个问题。全局的一层分散在整个场景里，保证完整的场景从任何视角渲染，都能读出版权信息；局部的一层藏在场景的各个区域里，即使场景被裁剪、只截取了其中一部分，也仍然能读出来。最后渲染画质基本不受影响，肉眼也看不出水印的存在。</p>
+                <p>这是我第一次尝试去解决一个科研问题。当时能力有限，走了很多弯路，最后的方案也还有不少问题。等到后来我有能力去解决它们时，已经有其他团队提出了更好的解法。Anyway, First try 总是值得被记录。</p>
+              </div>
             </div>
             <div class="paper">
               <div class="thumb fit"><img src="assets/copyrgaussian.jpg" alt=""></div>
@@ -133,35 +193,59 @@
                 <div class="venue"><b>3DGS</b><span lang="en">Personal project</span><span lang="zh">个人项目</span></div>
                 <div class="title"><i>CopyRGaussian</i>: Protecting CopyRight of 3D Gaussians</div>
                 <div class="authors"><span lang="en">Global-local copyright watermarking for 3D Gaussian Splatting</span><span lang="zh">面向 3D Gaussian Splatting 的全局-局部双层版权水印</span></div>
-                <div class="tldr"><span lang="en">Embeds imperceptible ownership watermarks into coupled 3D Gaussians, decodable from arbitrary rendered views.</span><span lang="zh">在耦合的三维高斯图元中嵌入不可见版权水印，兼顾渲染画质与任意视角提取。</span></div>
+                <div class="tldr"><span lang="en">Hides a global-local watermark in entangled 3D Gaussians: invisible, and readable from any view, even after cropping.</span><span lang="zh">在彼此牵连的 3D 高斯球里藏入全局-局部双层水印，不伤画质，从任意视角渲染都能读出版权信息，场景被裁剪后也仍能读出。</span></div>
                 <div class="links"></div>
               </div>
             </div>
           </section>
 
           <section class="stage" id="futureverse">
-            <h3><span class="num">04</span><span>Diffusion, World Model and Pano</span><small lang="en">at FutureVerse</small><small lang="zh">在 FutureVerse</small></h3>
+            <h3><span class="num">04</span><span>Diffusion, World Model and Pano</span><small lang="en">from one image to a scene</small><small lang="zh">从一张图到一个场景</small></h3>
             <div class="prose">
-              <p lang="en">After my master's degree, I joined <b>FutureVerse</b> in Australia, and it became one of the most fulfilling and happiest stretches of my life. We explored a lot there and built many fun things together. We made a <b>3D object diffusion model</b> and tried some of the earliest designs for <b>world models</b>, combining <b>video diffusion</b>, <b>4DGS</b>, and camera motion to generate videos whose camera path could be controlled. That camera motion is essentially what VLA models now call an <i>action</i>; we just didn't call it that back then. My favorite project from that time is <b>PRISM</b>. Geometric transformers such as <b>VGGT</b> learn strong 3D priors from standard perspective images, whereas world models require full <b>360° panoramic views</b>. Rather than retraining VGGT from scratch, we reformulated its implicit pinhole camera assumption and transferred its 3D priors to panoramas through lightweight adaptation. The broader takeaway stayed with me: <b class="ink">world models should rest on explicit geometry, not video appearance alone.</b></p>
-              <p lang="zh">硕士毕业后，我加入澳大利亚的 <b>FutureVerse</b>，那是一段充实而愉快的研发时光。我们在那里探索了很多方向，一起做出了很多有趣的东西：做了一个<b>三维物体扩散模型</b>，也探索了最早期的<b>世界模型</b>，尝试把 <b>video diffusion</b>、<b>4DGS</b> 与镜头方向的移动结合起来，生成运镜可控的视频。这里的镜头移动，其实就是现在 VLA 里所说的 action，只是我们那时候还不这么叫它。其中我最偏爱的工作是 <b>PRISM</b>。以 <b>VGGT</b> 为代表的几何 Transformer 从常规透视图像中学到了扎实的三维先验，而世界模型往往需要 <b>360° 全景视野</b>。我们没有从头重训模型，而是修正了其底层隐含的针孔相机假设，仅通过轻量适配便将透视三维先验迁移至全景空间。这段探索也让我更加确信：<b class="ink">世界模型应当建立在真实的几何结构之上，而非仅靠视频表观。</b></p>
+              <div lang="en">
+                <p>After my master's, I worked at <b>FutureVerse</b> for a while. It is still the happiest and most fulfilling stretch of my life so far.</p>
+                <p>We first built a 3D object diffusion model, and then wanted to do something bigger: generate a real 3D scene from a single image, a bit like what World Labs is doing now. 3DGS made this look possible, but it needs images from many viewpoints, and we had only one. We tried generating the other views with diffusion, and we also tried video diffusion combined with 4DGS to generate videos with camera motion (the camera motion we controlled back then is really what VLAs now call an action; nobody called it that yet). The problem was the same every time: the generated frames did not stay consistent with each other, and the scene would not hold together.</p>
+                <p>In the end we turned to panoramas. A single panorama already holds everything 360° around a viewpoint, so views can't fail to line up. The new problem was that VGGT, the model everyone was talking about at the time, had learned all its 3D ability from ordinary perspective photos. When we fed panoramas straight in, depth accuracy fell from above 90% to 12.6%; fully fine-tuning the whole model on panoramic data only brought it back to around 60%.</p>
+                <p>That result made us realize the problem was not the model's ability but its assumption about the camera. VGGT assumes every image comes from a pinhole camera and uses the focal length to work out which direction each pixel looks. A panorama has no focal length at all, so the model was forced to fit a parameter that doesn't exist, and the errors in depth and pose got tangled together. On top of that, the closer a panorama gets to the poles, the more its pixels are stretched, so a loss averaged over pixels gives those regions far more supervision than their real area deserves. However much we fine-tuned, we were only teaching the model to live with a wrong assumption.</p>
+                <p><b>PRISM</b> fixes these two things first: it tells the model each pixel's true viewing direction directly in spherical coordinates, removing the dependence on focal length, and it reweights supervision by the area each pixel actually covers on the sphere. With the camera model fixed, not a single backbone parameter needs to change. Using just over two thousand panoramic videos and tuning under 1.4M parameters in the head (4% of full fine-tuning), accuracy reached 84.8%.</p>
+                <p>Looking back, the earlier failures all came down to the same thing: each frame could be generated well, but there was no single 3D structure holding them together. That is why I have believed ever since that world models need real geometry.</p>
+              </div>
+              <div lang="zh">
+                <p>硕士毕业后，我在 <b>FutureVerse</b> 工作了一段时间，那是我至今最开心、也最充实的一段时光。</p>
+                <p>我们先做过一个 3D object diffusion model，后来想做一件更大的事：从一张图片生成一个真实的 3D 场景，有点像现在的 World Labs。3DGS 让这件事看起来有了可能，但它需要多个视角的图片，而我们只有一张。我们试过用 diffusion 生成其他视角，也试过用 video diffusion 结合 4DGS 生成镜头移动的视频（那时控制的镜头移动，其实就是现在 VLA 里说的 action，只是当时还没人这么叫）。问题都一样：生成出来的画面前后不连贯，场景拼不起来。</p>
+                <p>最后我们想到了全景图。一张全景图天生包含一个视点周围 360° 的全部信息，不存在视角之间对不上的问题。新的问题是，当时风头无两的 VGGT，3D 能力都是从普通透视照片里学来的。我们把全景图直接输进去，深度的准确率从 90% 以上掉到了 12.6%；拿全景数据把整个模型全量微调一遍，也只回到 60% 左右。</p>
+                <p>这个结果让我们意识到，问题不在模型的能力，而在它对相机的假设。VGGT 默认每张图都来自一台针孔相机，靠焦距去推算每个像素看向哪里，可全景图根本没有焦距，模型只好去拟合一个并不存在的参数，深度和位姿的误差也跟着搅在了一起。另外，全景图越靠近两极，像素被拉伸得越厉害，按像素平均计算的损失，会让这些区域得到远超它实际面积的监督。微调得再多，也只是让模型去迁就一个错误的假设。</p>
+                <p><b>PRISM</b> 先把这两处改对：直接用球面坐标告诉模型每个像素真实的观察方向，去掉对焦距的依赖；再按每个像素在球面上实际覆盖的面积，重新分配监督的权重。相机模型改对之后，backbone 一个参数都不用动，只用两千多段全景视频，调整 head 上不到 1.4M（全量微调的 4%）的参数，准确率就到了 84.8%。</p>
+                <p>回头看，前面那几次失败，问题其实出在同一个地方：画面每一帧都可以生成得很好，但没有一个统一的 3D 结构把它们约束在一起。这也是我后来一直觉得，世界模型需要真实几何的原因。</p>
+              </div>
             </div>
             <div class="paper">
               <div class="thumb"><img src="assets/prism.jpg" alt=""></div>
               <div class="body">
                 <div class="venue"><b>World models</b><span lang="en">Industry project</span><span lang="zh">工业界项目</span></div>
                 <div class="title"><i>PRISM</i>: Adapting Geometric Transformers from Perspective to Panorama</div>
-                <div class="authors"><span lang="en">Built on VGGT · panoramic 3D geometry for world models</span><span lang="zh">基于 VGGT · 面向世界模型的全景三维几何适配</span></div>
-                <div class="tldr"><span lang="en">Corrects VGGT's implicit pinhole assumption so perspective 3D priors transfer to 360° panoramas with minimal adaptation.</span><span lang="zh">修正底层隐含的针孔相机假设，通过轻量适配将透视三维先验迁移至 360° 全景空间。</span></div>
+                <div class="authors"><span lang="en">Built on VGGT · panoramic 3D geometry for world models</span><span lang="zh">基于 VGGT · 面向世界模型的全景 3D 几何适配</span></div>
+                <div class="tldr"><span lang="en">Fixes VGGT's pinhole camera assumption; tuning ~4% of parameters lifts panoramic depth accuracy from 12.6% back to 84.8%.</span><span lang="zh">不重训 VGGT，只改对它的针孔相机假设，调整约 4% 的参数，全景深度准确率就从 12.6% 回到 84.8%。</span></div>
                 <div class="links"></div>
               </div>
             </div>
           </section>
 
           <section class="stage" id="vlm">
-            <h3><span class="num">05</span><span>3D VLM</span><small lang="en">our question</small><small lang="zh">我们的问题</small></h3>
+            <h3><span class="num">05</span><span>3D VLM</span><small lang="en">has the model really learned 3D?</small><small lang="zh">模型真的学会 3D 了吗</small></h3>
             <div class="prose">
-              <p lang="en">Returning to multimodal LLMs, we asked a different question. Video LLMs increasingly rely on external depth inputs, point clouds, and heavy 3D encoders, <b>but are those modules truly necessary at inference time?</b> In <b>3D-IDE</b>, we took the opposite route: <b class="ink">use geometry strictly as a teacher during training</b>, and let spatial awareness emerge internally within a standard RGB video LLM (<i>LLaVA-Next-Video</i> with a <b>Qwen2-7B</b> backbone). Removing test-time 3D dependencies improved spatial grounding accuracy while running <b>more than twice as fast</b>.</p>
-              <p lang="zh">回到多模态大模型领域后，我们提出了一个反向问题。现有的视频大模型普遍依赖外接深度输入或沉重的三维编码器，<b>但推理阶段真的必须保留这些模块吗？</b> 在 <b>3D-IDE</b> 中，我们尝试了另一条路径：<b class="ink">让几何信息仅在训练阶段充当监督信号</b>，促使纯 RGB 视频大模型（<i>LLaVA-Next-Video</i> 架构，<b>Qwen2-7B</b> 基座）在内部自发形成隐式的三维空间感知。去除推理时的三维外挂后，模型不仅空间定位更准，推理速度也<b>提升了一倍以上</b>。</p>
+              <div lang="en">
+                <p>Later, I came back to multimodal LLMs. At the time there were two main ways to help video LLMs understand 3D scenes: one computed 3D coordinates from depth maps and camera poses and encoded them straight into the visual tokens; the other attached a 3D foundation model, such as VGGT, next to the vision encoder and fused the two sets of features.</p>
+                <p>We started with a very simple experiment: take a model trained with 3D inputs, remove those inputs at inference, and see how much 3D ability is left. Its Scan2Cap score fell from 83.8 to 31.5, close to a 2D model that had never seen 3D data. The model had not really learned 3D; it had just been leaning on those inputs. And both approaches had their own costs: 3D coordinates have to be downsampled and voxelized to line up with the tokens, and detail is lost at that step; an attached 3D model often has a billion parameters, which slows inference, and the two sets of features are hard to align.</p>
+                <p>So in <b>3D-IDE</b>, geometry shows up only during training, as supervision rather than input. During training, a very small geometry verifier and a frozen 3D foundation model act together as the teacher; the verifier is too small to do the 3D work for the model, so the vision encoder has to learn 3D structure into its own tokens. At inference, all of these modules are removed, and the model sees only RGB video. It grounds more accurately than other RGB-only models, holds its own against methods that use 3D inputs, and cuts inference time by more than half.</p>
+                <p>This got me thinking. The 3D understanding that 3D-IDE learns is, at heart, a judgment the model forms about the scene at the moment it sees the frames. For a model that only needs to answer questions, that judgment is enough. A robot is different: every action it takes changes the scene, so the judgment starts going stale as soon as it is formed. Shouldn't a model's understanding of 3D space also be able to predict how its own actions will change the scene?</p>
+              </div>
+              <div lang="zh">
+                <p>后来，我回到了多模态大模型。那时让视频大模型理解 3D 场景，主流做法有两种：一种是用深度图和相机位姿算出 3D 坐标，直接编码进视觉 token；另一种是在视觉编码器旁边再接一个 3D foundation model，比如 VGGT，把两边的特征融合起来。</p>
+                <p>我们先做了一个很简单的实验：拿一个用 3D 输入训练好的模型，推理时把 3D 输入去掉，看它还剩下多少 3D 能力。结果它在 Scan2Cap 上的分数从 83.8 掉到 31.5，几乎和一个从没见过 3D 数据的二维模型一样。模型并没有真正学会 3D，只是一直依赖着这些输入。再看这两种做法本身，也各有代价：3D 坐标要经过下采样和体素化才能和 token 对齐，细节在这一步就丢了；外接的 3D 模型动辄十亿参数，推理变慢，两套特征也不容易对齐。</p>
+                <p>所以在 <b>3D-IDE</b> 里，我们让几何只在训练时出现，作为监督，而不是输入。训练时，一个容量很小的几何验证器和一个冻结的 3D foundation model 一起当 teacher；验证器太小，替模型做不了 3D 的工作，视觉编码器只能自己把 3D 结构学进 token 里。推理时，这些模块全部拿掉，模型只看 RGB 视频。结果它比其他只用 RGB 的模型定位更准，和用了 3D 输入的方法相比也不落下风，推理时间少了一半多。</p>
+                <p>这引发了我的思考：3D-IDE 学到的 3D 理解，本质上是模型在看到画面的那一刻，对场景形成的一个判断。对只需要回答问题的模型来说，这个判断已经够用了。可机器人不一样，它的每一个动作都在改变场景，判断刚形成，就开始过时。那么，模型对 3D 空间的理解，是不是也应该能预测自己的动作会让场景变成什么样？</p>
+              </div>
             </div>
             <div class="paper">
               <div class="thumb"><img src="assets/3d-ide.jpg" alt=""></div>
@@ -169,40 +253,76 @@
                 <div class="venue pub"><b>CVPR 2026</b></div>
                 <div class="title"><i>3D-IDE</i>: 3D Implicit Depth Emergent</div>
                 <div class="authors">Chushan Zhang, <b>Ruihan Lu</b>, Jinguang Tong, Yikai Wang, Hongdong Li</div>
-                <div class="tldr"><span lang="en">Uses geometry only as training supervision; an RGB-only Qwen2-7B video LLM grounds 3D more accurately at over 2× speed.</span><span lang="zh">几何仅在训练阶段提供监督；纯 RGB 输入的 Qwen2-7B 视频大模型定位更准，推理快一倍以上。</span></div>
+                <div class="tldr"><span lang="en">3D geometry supervises training only; at inference, a plain RGB Qwen2-7B video LLM grounds more accurately and takes less than half the time.</span><span lang="zh">3D 几何只作为训练阶段的监督信号，推理时完全拿掉 3D 模块；只看 RGB 的 Qwen2-7B 视频大模型定位反而更准，推理时间也少了一半多。</span></div>
                 <div class="links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_3D-IDE_3D_Implicit_Depth_Emergent_CVPR_2026_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ChushanZhang/3D-IDE" target="_blank" rel="noopener">Code</a><a href="https://chushanzhang.github.io/3D-IDE/" target="_blank" rel="noopener">Project</a></div>
               </div>
             </div>
           </section>
 
-          <section class="stage" id="robots">
-            <h3><span class="num">06</span><span><span lang="en">Robots</span><span lang="zh">机器人</span></span><small lang="en">where I am now</small><small lang="zh">现在</small></h3>
+          <section class="stage" id="vla">
+            <h3><span class="num">06</span><span><span lang="en">VLA</span><span lang="zh">VLA</span></span><small lang="en">judgments that go stale</small><small lang="zh">会过时的判断</small></h3>
             <div class="prose">
-              <p lang="en">Once a model can perceive space, the next step is physical action, and this is where my earlier threads finally meet. At FutureVerse, we steered video generation with camera motion, which was already an <i>action</i> in all but name. In 3D-IDE, we let geometry teach a model during training and then took it away at inference. A robot needs both. A chunked VLA policy looks once and then carries out several steps, while its own actions keep moving the very objects it is reasoning about: by the middle of a chunk, its picture of the scene is already out of date. In <b>EvoScene-VLA</b>, we let the action decoder <b class="ink">imagine how the scene will change as it acts</b>. It denoises actions together with future scene states, carries its final belief into the next control call, and corrects that belief once a new observation arrives. Just as in 3D-IDE, the geometric teachers appear only in training and are removed at deployment.</p>
-              <p lang="zh">当模型能够理解三维空间，下一步自然是走向物理交互，而我之前的几条线索也在这里汇合。在 FutureVerse 时，我们用镜头运动去控制视频生成，那其实已经是一种还没被叫作“action”的动作；在 3D-IDE 中，我们让几何只在训练时充当老师，推理时再把它拿掉。机器人两者都需要。分块执行的 VLA 策略看一眼就连续执行好几步，而它自己的动作正不断改变着它所推理的那些物体：执行到一半，它脑中的场景就已经过时了。在 <b>EvoScene-VLA</b> 中，我们让动作解码器<b class="ink">在行动的同时想象场景将如何变化</b>：把动作与未来场景状态一起去噪，把最终的场景判断带入下一次控制调用，并在新观测到来时加以校正。和 3D-IDE 一样，几何老师只在训练中出现，部署时便被移除。</p>
+              <div lang="en">
+                <p>With that question in mind, I started working on robots, where it comes up most directly. Most mainstream VLAs run in chunks: the model looks at the frame once, generates a whole stretch of actions in a row, and only observes again after executing them. In other words, the judgment the model forms when it sees the frame has to last through an entire chunk of actions. Yet those actions are themselves changing the scene. To put something into a drawer, for example, you first pull the drawer open, and once it is open, the drawer is in a different place, so the path for placing the object has to change too. The model can't see these changes mid-chunk and can only anticipate them from that first look; its judgment of the scene is usually not passed on to the next decision either. As a result, the arm often stops halfway, or repeats steps it has already done.</p>
+                <p>Existing methods also try to strengthen the model's understanding of the scene: some add geometric information to the VLA, others let it remember past frames. But the former describes the scene before the actions began, and the latter may remember where an object was before it got moved. Both are looking at a scene that has already passed, not the scene after their own actions have changed it.</p>
+                <p><b>EvoScene-VLA</b> lets the model work out how the scene will change while it generates actions. We represent the scene state with a small set of compact scene tokens, and the action expert generates the actions and the future scene states together in one flow matching process, so the actions are based not only on that first look but also on the changes they are expected to bring. The scene state predicted at the end of a chunk is passed to the next decision as a prior and corrected when new observations come in. As in 3D-IDE, the geometric supervision on the scene state and the 3D teacher appear only during training and are all removed at deployment.</p>
+                <p>One result I find interesting: just giving the model a scene state that is passed between decisions does not necessarily help. It only becomes useful once geometric constraints and supervision on the future scene are added as well. In the end, on top of LingBot-VLA, the average success rate over 31 RoboTwin tasks went from 86.4% to 88.8%, LIBERO improved by 3.8 points, and the average success rate across three real-robot tasks went from 37.3% to 42.0%.</p>
+              </div>
+              <div lang="zh">
+                <p>带着这个问题，我开始做机器人。在机器人上，这个问题来得最直接。主流的 VLA 大多是分块执行的：模型看一眼画面，就连续生成一段动作，执行完才重新观察。也就是说，模型在看到画面那一刻形成的判断，要撑过整整一段动作。可这段动作本身就在改变场景。比如要把东西放进抽屉，得先把抽屉拉开，而拉开之后，抽屉的位置已经变了，放东西的轨迹也得跟着调整。这些变化模型在动作中途看不到，只能凭最初那一眼去预料；上一次对场景的判断，也通常不会传给下一次决策。结果是机械臂常常停在半路，或者把做过的步骤又做一遍。</p>
+                <p>已有的方法也在增强模型对场景的理解：有的给 VLA 加上几何信息，有的让它记住过去的画面。但前者描述的是动作开始之前的场景，后者记住的，可能是物体被挪走之前的位置。它们看到的都是已经过去的场景，而不是被自己的动作改变之后的场景。</p>
+                <p><b>EvoScene-VLA</b> 让模型在生成动作的同时，也推演场景将如何变化。我们用一组紧凑的 scene token 表示场景状态，让 action expert 把动作和未来的场景状态放在同一个 flow matching 过程里一起生成，这样，动作参考的就不只是最初那一眼，还有它预计会带来的变化。一段动作结束时推演出的场景状态，会作为先验传给下一次决策，新的观测进来后再去校正它。和 3D-IDE 一样，约束场景状态的几何监督和 3D teacher 只在训练时出现，部署时全部拿掉。</p>
+                <p>有一个结果我觉得很有意思：只给模型加一个在决策之间传递的场景状态，并不一定能提升效果；只有同时加上几何约束和对未来场景的监督，传下去的状态才真正有用。最后，在 LingBot-VLA 的基础上，RoboTwin 31 个任务的平均成功率从 86.4% 提升到 88.8%，LIBERO 上提升 3.8 个百分点，三个真机任务的平均成功率从 37.3% 提升到 42.0%。</p>
+              </div>
             </div>
             <div class="paper">
               <div class="thumb fit"><img src="assets/evoscene.jpg" alt=""></div>
               <div class="body">
                 <div class="venue"><b>ICLR 2027</b><span lang="en">Under review</span><span lang="zh">在审</span></div>
                 <div class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</div>
-                <div class="authors"><span lang="en">Chunked VLA · scene tokens · joint flow matching</span><span lang="zh">分块 VLA · 场景 token · 联合流匹配</span></div>
-                <div class="tldr"><span lang="en">Co-denoises actions and future scene states and carries the scene belief across control calls; +2.4 on RoboTwin and +3.8 on LIBERO over LingBot-VLA.</span><span lang="zh">动作与未来场景状态联合去噪，并跨控制调用传递场景判断；在 RoboTwin 与 LIBERO 上分别超越 LingBot-VLA 2.4 和 3.8 个百分点。</span></div>
+                <div class="authors"><span lang="en">Chunked VLA · scene tokens · joint flow matching</span><span lang="zh">chunked VLA · scene token · joint flow matching</span></div>
+                <div class="tldr"><span lang="en">Predicts future scene states alongside each action chunk and carries them to the next decision; +2.4 on RoboTwin, +3.8 on LIBERO over LingBot-VLA.</span><span lang="zh">生成 action chunk 的同时预测未来的场景状态，并把它传给下一次决策；在 RoboTwin 与 LIBERO 上分别比 LingBot-VLA 提升 2.4 和 3.8 个百分点。</span></div>
                 <div class="links"><a href="https://openreview.net/forum?id=U3vf5yLJ0X" target="_blank" rel="noopener">Paper</a></div>
               </div>
             </div>
+          </section>
+
+          <section class="stage" id="robots">
+            <h3><span class="num">07</span><span><span lang="en">Robots</span><span lang="zh">机器人</span></span><small lang="en">building a body that moves</small><small lang="zh">造一个能动的身体</small></h3>
             <div class="prose">
-              <p lang="en">Alongside my PhD research, I also build applied systems in industry, and <b>Yanshi (偃师)</b>, our extension of the open-source <a href="https://github.com/SpatiaOS/Procedura" target="_blank" rel="noopener">Procedura</a>, brings my journey back to that first <b>6-DoF robotic arm</b>. Given <b>a single reference image and a short prompt</b>, an agentic pipeline designs an <b>assemblable CAD robot</b> complete with joints, motors, and fasteners, then evaluates it in <b>MuJoCo</b> to verify that <b class="ink">its own actuators can drive stable locomotion.</b></p>
-              <p lang="zh">在博士课题之外，我也持续在工业界构建实际系统；目前正在推进的 <b>偃师（Yanshi）</b>基于开源项目 <a href="https://github.com/SpatiaOS/Procedura" target="_blank" rel="noopener">Procedura</a> 扩展而来，恰好与本科那台<b>六轴机械臂</b>形成了呼应。只需输入<b>一张参考图与一句描述</b>，多智能体系统便会设计出包含关节、电机与紧固件的<b>可装配 CAD 机械结构</b>，并直接送入 <b>MuJoCo</b> 物理仿真，<b class="ink">验证它能否依靠自身电机真正行走。</b></p>
+              <div lang="en">
+                <p>When working on VLAs, the robot's body is always given: how many legs, how many joints, where the motors go, all designed by someone else, and the model only controls it. Meanwhile, the field of 3D generation mostly cares whether what it generates looks right: if the shape and textures look right, it counts as a success. Whether there is any structure inside, whether the parts fit together, whether it would stand up in the real world, few people check.</p>
+                <p><b>Yanshi (偃师)</b> brings these two together: have a model generate a robot's body, and that body has to actually move. A shape can fool the eye, but not physics. It is the same idea as in my medical work: a report that sounds right doesn't mean the model really saw; a shape that looks right doesn't mean the model really understands how the thing is built. Here, physics is the strictest ground truth.</p>
+                <p>That is what Yanshi is for. What it generates is not a shape but a set of parts that can be assembled: starting from a reference image and a sentence, a multi-agent system designs CAD parts with joints, motors, and fasteners, checks that the parts assemble without interfering with each other, and then puts the robot into MuJoCo physics simulation to see whether it can move on its own motors.</p>
+                <p>As an undergrad, the first robot arm I tuned was one somebody else had built. Now we are trying to let a model build the robot itself.</p>
+              </div>
+              <div lang="zh">
+                <p>做 VLA 的时候，机器人的身体总是现成的：几条腿、几个关节、电机装在哪里，都是别人设计好的，模型只负责控制它。而 3D 生成这个领域，关心的大多是生成的东西看起来对不对：外形像，纹理像，就算成功了。至于它内部有没有结构、零件能不能装到一起、放到真实世界里站不站得住，很少有人去检查。</p>
+                <p><b>偃师（Yanshi）</b>把这两件事放到了一起：让模型生成一个机器人的身体，而且这个身体必须真的能动。外形可以骗过眼睛，骗不过物理。这和我在医疗上的想法是一样的：报告写得像，不代表模型真的看见了；外形生成得像，也不代表模型真的理解了这个东西是怎么构成的。在这里，物理就是那个最严格的标准答案。</p>
+                <p>偃师便为此而来。它生成的不是一个外形，而是一套能装配起来的零件：从一张参考图和一句话出发，multi-agent 系统设计出带关节、电机和紧固件的 CAD 零件，先检查零件能否装配、彼此是否干涉，再放进 MuJoCo 物理仿真里，看它能不能靠自己的电机动起来。</p>
+                <p>本科时，我第一次调试的是一台别人造好的机械臂；现在，我们在试着让模型自己把机器人造出来。</p>
+              </div>
             </div>
             <div class="paper">
               <div class="thumb"><img src="assets/yanshi/cover.jpg" alt=""></div>
               <div class="body">
                 <div class="venue"><b>Agentic system</b><span lang="en">In progress</span><span lang="zh">进行中</span></div>
                 <div class="title"><i>Yanshi</i> (偃师): From a Reference Image to a Robot That Moves</div>
-                <div class="authors"><span lang="en">Built on Procedura · reference image → assemblable CAD → MuJoCo</span><span lang="zh">基于 Procedura · 参考图 → 可装配 CAD → MuJoCo 物理仿真</span></div>
-                <div class="tldr"><span lang="en">Generates collision-free articulated CAD with motors and fasteners, verified through actuator-driven locomotion in MuJoCo.</span><span lang="zh">生成带电机与紧固件的无干涉可动 CAD 结构，并在 MuJoCo 中验证电机驱动步态。</span></div>
+                <div class="authors"><span lang="en">Reference image → assemblable CAD → MuJoCo</span><span lang="zh">参考图 → 可装配 CAD → MuJoCo 物理仿真</span></div>
+                <div class="tldr"><span lang="en">From an image and a sentence, agents design assemblable CAD with motors and fasteners, then test in MuJoCo whether it moves.</span><span lang="zh">给出一张参考图和一句话，multi-agent 系统自动设计出带电机与紧固件的可装配 CAD，再放进 MuJoCo 里验证它能不能动起来。</span></div>
                 <div class="links"><a href="yanshi.html">Project</a></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="stage" id="next">
+            <h3><span class="num">08</span><span><span lang="en">To be continued</span><span lang="zh">未完待续</span></span><small lang="en">still on the way</small><small lang="zh">还在路上</small></h3>
+            <div class="prose">
+              <div lang="en">
+                <p>As I write this, a lot is still unfinished: the Yanshi biped has not learned to walk yet, EvoScene-VLA is still under review, and on the medical side, having the model give image evidence for every sentence is still the next step I most want to take. I can't say what the next section will be, but either way, friend, thank you for reading this far, and I hope our paths cross again. If you'd still like more, below is a little of my private collection. I hope you enjoy it.</p>
+              </div>
+              <div lang="zh">
+                <p>写到这里，很多事情都还没有做完：偃师的双足机器人还没学会走路，EvoScene-VLA 还在审稿，医疗那边，让模型逐句给出影像依据，也还是我最想做的下一步。我也说不准下一节会写什么，但无论如何，朋友，感谢你看到这里，期待与你再次相逢。如果你仍意犹未尽，下面是我的一些私藏，希望能让你满意。</p>
               </div>
             </div>
           </section>
@@ -214,8 +334,10 @@
         <div class="kicker"><span class="dot"></span><span lang="en">Side B</span><span lang="zh">B 面</span></div>
         <h2><span lang="en">Beyond the work</span><span lang="zh">工作之外</span></h2>
         <div class="prose">
-          <p lang="en">Thank you for reading this far; I hope you have enjoyed what you've seen. Beyond all the work above, I am also a photographer in my own time. Here are some of my favorite shots, and now and then I will share the films, music, and even poems I love. Welcome to my <b>Side B</b>.</p>
-          <p lang="zh">感谢你看到这里，希望目前看到的内容让你满意。在上述所有工作之外，我还是一名个人摄影师。这里是一些我喜欢的作品，有时我也会在这里分享喜欢的电影、音乐，甚至是诗歌。欢迎来到我的 <b>B 面</b>。</p>
+          <div lang="en">
+            <p>Beyond papers, code, and mechanical parts, I'm also a photographer in my own time. In research, I keep thinking about how to recover the 3D world from a single photo; with a camera in hand, I think about how to keep a 3D moment in a flat image. Behind this door are some photos I'm fond of, and now and then a few films, songs, and poems I'd recommend. If you also like photography / Scotch whisky / shoegaze / sukiyaki / Shunji Iwai / vinyl records, come take a look at my Side B.</p>
+          </div>
+          <p lang="zh">在论文、代码和机械结构之外，我还是一名个人摄影师。做研究时，我总在想怎么从一张照片里恢复出 3D 的世界；拿起相机时，我却想怎么把一个 3D 的瞬间留在一张平面里。这扇门后面放着一些我自己偏爱的照片，偶尔也会推荐一些电影、音乐和诗。如果你也喜欢摄影/苏格兰威士忌/shoegaze/寿喜烧/岩井俊二/黑胶唱片，欢迎来看看我的 B 面。</p>
         </div>
         <a class="more" href="side-b.html"><span lang="en">Step into Side B</span><span lang="zh">走进我的 B 面</span><span class="arrow" aria-hidden="true">→</span></a>
       </section>
@@ -224,10 +346,10 @@
   </div>
 
   <footer class="site-foot">
-    <span><span lang="en">Happy to talk medical AI, 3D, robots, or whisky.</span><span lang="zh">欢迎交流医疗 AI、三维视觉、机器人，或者威士忌。</span></span>
+    <span><span lang="en">Happy to talk medical AI, 3D, robots, or whisky.</span><span lang="zh">欢迎来聊医疗 AI、3D、机器人，或者威士忌。</span></span>
     <span class="fine">© <span id="yr"></span> Ruihan Lu</span>
   </footer>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261211h"></script>
 </body>
 </html>
