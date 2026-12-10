@@ -139,9 +139,9 @@ document.querySelectorAll('.mv[data-yt]').forEach((b) => {
   });
 });
 
-// About: the NeRF clips play only while on screen, and not at all under reduced motion.
+// NeRF clips (About figure and card thumbnails) play only while on screen, and not at all under reduced motion.
 (() => {
-  const vids = document.querySelectorAll('.fig-grid video');
+  const vids = document.querySelectorAll('.fig-grid video, .thumb video');
   if (!vids.length) return;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
