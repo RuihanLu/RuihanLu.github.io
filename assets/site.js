@@ -27,15 +27,21 @@
     setTimeout(() => { applyLang(next); page.classList.remove('swap'); }, 140);
   });
 
-  // Theme: opens light; dark mode is remembered once chosen.
+  // Theme: follows the system until the visitor picks one; their pick is remembered.
   const themeBtn = document.getElementById('theme');
   function setTheme(t) {
     if (t === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme;
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
   }
-  let theme = 'light';
-  try { theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
-  setTheme(theme);
+  const sys = window.matchMedia('(prefers-color-scheme: dark)');
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (sys.matches ? 'dark' : 'light'));
+  sys.addEventListener('change', (e) => {
+    let s = null;
+    try { s = localStorage.getItem('theme'); } catch (err) {}
+    if (!s) setTheme(e.matches ? 'dark' : 'light');
+  });
   if (themeBtn) themeBtn.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
@@ -132,3 +138,16 @@ document.querySelectorAll('.mv[data-yt]').forEach((b) => {
     b.replaceWith(wrap);
   });
 });
+
+// About: the NeRF clips play only while on screen, and not at all under reduced motion.
+(() => {
+  const vids = document.querySelectorAll('.fig-grid video');
+  if (!vids.length) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  if (still || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); });
+  }, { rootMargin: '120px' });
+  vids.forEach((v) => io.observe(v));
+})();

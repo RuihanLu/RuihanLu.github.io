@@ -443,3 +443,15 @@ html[lang="zh"] .refs h2{letter-spacing:.12em}
 .listen-alt a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
 .listen-note{margin-top:10px;font-size:13.5px;line-height:1.6;font-style:italic;color:var(--faint)}
 html[lang="zh"] .listen-note{font-style:normal}
+
+/* ---------- About: project figures ---------- */
+.fig{max-width:690px;margin-top:20px}
+.fig-media{display:block;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.fig-media img{display:block;width:100%;height:auto}
+a.fig-media{cursor:zoom-in;transition:box-shadow 200ms ease}
+@media (hover:hover) and (pointer:fine){ a.fig-media:hover{box-shadow:0 0 0 1px var(--rule),0 8px 24px -12px rgba(15,20,40,.3)} }
+.fig-grid .fig-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--rule)}
+.fig-grid video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e9ebee}
+.fig figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+html[data-theme="dark"] .fig-media img{filter:brightness(.92)}
+.fig + .prose{margin-top:28px}

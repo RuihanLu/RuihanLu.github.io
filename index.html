@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261212k">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=20261212l">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -187,17 +187,17 @@
               <h3 class="title"><i>Yanshi</i> (偃师): From a Reference Image to a Robot That Moves</h3>
               <p class="sub"><span lang="en">Reference image → assemblable CAD → MuJoCo</span><span lang="zh">参考图 → 可装配 CAD → MuJoCo 物理仿真</span></p>
               <p class="tldr"><span lang="en">From an image and a sentence, agents design assemblable CAD with motors and fasteners, then test in MuJoCo whether it moves.</span><span lang="zh">给出一张参考图和一句话，multi-agent 系统自动设计出带电机与紧固件的可装配 CAD，再放进 MuJoCo 里验证它能不能动起来。</span></p>
-              <div class="links"><a href="yanshi.html">Project</a></div>
+              <div class="links"><a href="yanshi.html">Project</a><a href="about.html#robots"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
             </div>
           </article>
           <article class="tile">
-            <div class="thumb"><img src="assets/prism.jpg" alt="" loading="lazy"></div>
+            <div class="thumb fit"><img src="assets/prism.jpg" alt="" loading="lazy"></div>
             <div class="body">
               <div class="venue"><b>World models</b><span lang="en">Industry project</span><span lang="zh">工业界项目</span></div>
               <h3 class="title"><i>PRISM</i>: Adapting Geometric Transformers from Perspective to Panorama</h3>
               <p class="sub"><span lang="en">Built on VGGT · panoramic 3D geometry for world models</span><span lang="zh">基于 VGGT · 面向世界模型的全景 3D 几何适配</span></p>
               <p class="tldr"><span lang="en">Fixes VGGT's pinhole camera assumption; tuning ~4% of parameters lifts panoramic depth accuracy from 12.6% back to 84.8%.</span><span lang="zh">不重训 VGGT，只改对它的针孔相机假设，调整约 4% 的参数，全景深度准确率就从 12.6% 回到 84.8%。</span></p>
-              <div class="links"></div>
+              <div class="links"><a href="about.html#futureverse"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
             </div>
           </article>
           <article class="tile">
@@ -207,7 +207,7 @@
               <h3 class="title"><i>CopyRGaussian</i>: Protecting CopyRight of 3D Gaussians</h3>
               <p class="sub"><span lang="en">Global-local copyright watermarking for 3D Gaussian Splatting</span><span lang="zh">面向 3D Gaussian Splatting 的全局-局部双层版权水印</span></p>
               <p class="tldr"><span lang="en">Hides a global-local watermark in entangled 3D Gaussians: invisible, and readable from any view, even after cropping.</span><span lang="zh">在彼此牵连的 3D 高斯球里藏入全局-局部双层水印，不伤画质，从任意视角渲染都能读出版权信息，场景被裁剪后也仍能读出。</span></p>
-              <div class="links"></div>
+              <div class="links"><a href="about.html#splatting"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
             </div>
           </article>
           <article class="tile">
@@ -217,7 +217,7 @@
               <h3 class="title"><i>Editable Object NeRF</i></h3>
               <p class="sub"><span lang="en">Cross-scene object compositing, built on Object-NeRF</span><span lang="zh">基于 Object-NeRF 的跨场景物体迁移与合成</span></p>
               <p class="tldr"><span lang="en">Separates an object from one NeRF scene and re-renders it in another real room, with occlusions still correct.</span><span lang="zh">把物体从一个 NeRF 场景里分离出来，放进另一个真实房间重新渲染，前后遮挡依然正确。</span></p>
-              <div class="links"><a href="https://github.com/RuihanLu/EditableObjectNeRF" target="_blank" rel="noopener">Code</a></div>
+              <div class="links"><a href="https://github.com/RuihanLu/EditableObjectNeRF" target="_blank" rel="noopener">Code</a><a href="about.html#nerf"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
             </div>
           </article>
         </div>
@@ -232,6 +232,6 @@
     <span class="fine">© <span id="yr"></span> Ruihan Lu</span>
   </footer>
 </div>
-<script src="assets/site.js?v=20261212k"></script>
+<script src="assets/site.js?v=20261212l"></script>
 </body>
 </html>

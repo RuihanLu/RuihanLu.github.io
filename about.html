@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261212k">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=20261212l">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -180,6 +180,15 @@
                 <div class="links"><a href="https://github.com/RuihanLu/EditableObjectNeRF" target="_blank" rel="noopener">Code</a></div>
               </div>
             </div>
+            <figure class="fig fig-grid">
+              <div class="fig-media">
+                <video src="assets/editable-nerf-0.mp4" poster="assets/editable-nerf-0.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                <video src="assets/editable-nerf-1.mp4" poster="assets/editable-nerf-1.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                <video src="assets/editable-nerf-2.mp4" poster="assets/editable-nerf-2.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                <video src="assets/editable-nerf-3.mp4" poster="assets/editable-nerf-3.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
+              <figcaption><span lang="en">Four renders from the project: the Minecraft block from the toy desk, placed into a real room at different spots and sizes.</span><span lang="zh">项目里的四段渲染：把玩具桌上的 Minecraft 方块，以不同的位置和大小放进真实房间。</span></figcaption>
+            </figure>
           </section>
 
           <section class="stage" id="splatting">
@@ -208,6 +217,10 @@
                 <div class="links"></div>
               </div>
             </div>
+            <figure class="fig">
+              <a class="fig-media" href="assets/copyrgaussian-pipeline.jpg" target="_blank" rel="noopener"><img src="assets/copyrgaussian-pipeline.jpg" alt="CopyRGaussian pipeline diagram" loading="lazy" decoding="async"></a>
+              <figcaption><span lang="en">The CopyRGaussian pipeline: a global layer spread across the whole scene, and a local layer hidden in each region.</span><span lang="zh">CopyRGaussian 的整体流程：全局一层分散在整个场景里，局部一层藏在各个区域中。</span></figcaption>
+            </figure>
           </section>
 
           <section class="stage" id="futureverse">
@@ -231,7 +244,7 @@
               </div>
             </div>
             <div class="paper">
-              <div class="thumb"><img src="assets/prism.jpg" alt=""></div>
+              <div class="thumb fit"><img src="assets/prism.jpg" alt=""></div>
               <div class="body">
                 <div class="venue"><b>World models</b><span lang="en">Industry project</span><span lang="zh">工业界项目</span></div>
                 <div class="title"><i>PRISM</i>: Adapting Geometric Transformers from Perspective to Panorama</div>
@@ -240,6 +253,10 @@
                 <div class="links"></div>
               </div>
             </div>
+            <figure class="fig">
+              <a class="fig-media" href="assets/prism-pipeline.jpg" target="_blank" rel="noopener"><img src="assets/prism-pipeline.jpg" alt="PRISM pipeline diagram" loading="lazy" decoding="async"></a>
+              <figcaption><span lang="en">PRISM at a glance: spherical rays replace the pinhole assumption, a latitude-aware loss fixes the polar over-weighting, and only the heads are tuned.</span><span lang="zh">PRISM 的整体结构：用球面射线代替针孔相机假设，按纬度重新分配监督权重，只调整预测头。</span></figcaption>
+            </figure>
           </section>
 
           <section class="stage" id="vlm">
@@ -377,6 +394,6 @@
     <span class="fine">© <span id="yr"></span> Ruihan Lu</span>
   </footer>
 </div>
-<script src="assets/site.js?v=20261212k"></script>
+<script src="assets/site.js?v=20261212l"></script>
 </body>
 </html>
