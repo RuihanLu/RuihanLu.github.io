@@ -1,5 +1,5 @@
-// Interactive CAD viewer for the Procedura gallery.
-// Model format (from procedura-demo): model.json lists links and their mesh parts,
+// Interactive CAD viewer for the Yanshi gallery.
+// Model format: model.json lists links and their mesh parts,
 // model.bin holds float32 positions and uint32 indices, motion.json holds per-frame
 // link poses (x y z qx qy qz qw) for each simulated trial.
 import * as THREE from 'three';

@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261211h">
+<link rel="stylesheet" href="assets/site.css?v=20261212c">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="site-head">
-    <a class="brand" href="index.html">All about Ruihan Lu</a>
+    <a class="brand" href="index.html">Ruihan Lu</a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html"><span lang="en">Home</span><span lang="zh">主页</span></a>
       <a href="index.html#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
@@ -103,9 +103,9 @@
         <div class="paper">
           <div class="thumb fit"><img src="assets/ctales.jpg" alt=""></div>
           <div class="body">
-            <div class="venue"><b>CVPR 2027</b><span lang="en">Under review</span><span lang="zh">在审</span></div>
+            <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
             <div class="title"><i>CTales</i>: A Multi-Region CT Dataset for Grounded Clinical Findings</div>
-            <div class="authors"><span lang="en">Sentence-level 3D grounding · report–region links · 3D CT</span><span lang="zh">句子级 3D grounding · 报告与区域对应 · 3D CT</span></div>
+            <div class="authors"><span lang="en">Sentence-level 3D grounding · report-region links · 3D CT</span><span lang="zh">句子级 3D grounding · 报告与区域对应 · 3D CT</span></div>
             <div class="tldr"><span lang="en">Links each report sentence to the 3D region it describes, so every finding a Medical VLM writes can be checked against the image.</span><span lang="zh">把报告里的每一句描述对应到它所说的 3D 区域，让 Medical VLM 写下的每句结论都能在影像里核对。</span></div>
             <div class="links"></div>
           </div>
@@ -129,7 +129,7 @@
             <p>Luckily, I didn't have to think about them alone. Along the way I met some friends I got along with very well, and on many evenings we sat in a room that smelled of whisky malt, arguing about depth, rendering, and how to represent space. Some of those conversations later became papers; others became projects that actually run. Some projects were done at companies or during internships and can't be open-sourced, so here I only show a few images and note how each one came about.</p>
           </div>
           <div lang="zh">
-            <p>3D 视觉不是我的规定课题，但我和它却总相逢。从本科实习时调试机械臂开始，到 NeRF、3D Gaussian Splatting，再到 3D VLM 和机器人，我一直在用不同的方法，回答同一类问题：模型怎样表示、理解和操作 3D 空间。我一直觉得，3D 和现实世界的联系比二维更直接。图像只是世界在相机上的一个投影，模型从图像里可以学会一样东西长什么样，却不一定知道它在哪里、离我们多远、被什么挡住、伸手过去会碰到什么。如果只是描述一张图片，不知道这些也没关系。可只要想对世界做点什么，哪怕只是把桌上的杯子挪开一点，这些就成了问题本身：杯子在哪里，手该伸到哪儿，挪开之后后面会露出什么。这些问题，只有放回 3D 里才能回答。</p>
+            <p>3D 视觉不是我的规定课题，但我和它却总相逢。从本科实习时调试机械臂开始，到 NeRF、3D Gaussian Splatting，再到 3D VLM 和机器人，我一直在用不同的方法，回答同一类问题：模型怎样表示、理解和操作 3D 空间。我一直觉得，3D 和现实世界的联系比 2D 更直接。图像只是世界在相机上的一个投影，模型从图像里可以学会一样东西长什么样，却不一定知道它在哪里、离我们多远、被什么挡住、伸手过去会碰到什么。如果只是描述一张图片，不知道这些也没关系。可只要想对世界做点什么，哪怕只是把桌上的杯子挪开一点，这些就成了问题本身：杯子在哪里，手该伸到哪儿，挪开之后后面会露出什么。这些问题，只有放回 3D 里才能回答。</p>
             <p>幸运的是，这些问题我并不需要一个人去想。在探索 3D 的这一路上认识了一些很投缘的朋友，很多个晚上，我们在满是威士忌麦芽香的房间里讨论深度、渲染和空间表示。有些讨论后来变成了论文，另一些变成了能跑起来的项目。一些项目是在公司或实习期间做的，没法开源，这里只放一些图片，简单记下每个项目的来龙去脉。</p>
           </div>
         </div>
@@ -165,7 +165,7 @@
                 <div class="venue"><b>NeRF</b><span lang="en">Personal project</span><span lang="zh">个人项目</span></div>
                 <div class="title"><i>Editable Object NeRF</i></div>
                 <div class="authors"><span lang="en">Cross-scene object compositing, built on Object-NeRF</span><span lang="zh">基于 Object-NeRF 的跨场景物体迁移与合成</span></div>
-                <div class="tldr"><span lang="en">Separates an object from one NeRF scene and re-renders it in another real room, with occlusions still correct.</span><span lang="zh">把一个训练好的 NeRF 场景里的物体单独拎出来，放进另一个真实房间里重新渲染，前后遮挡照样成立。</span></div>
+                <div class="tldr"><span lang="en">Separates an object from one NeRF scene and re-renders it in another real room, with occlusions still correct.</span><span lang="zh">把物体从一个 NeRF 场景里分离出来，放进另一个真实房间重新渲染，前后遮挡依然正确。</span></div>
                 <div class="links"><a href="https://github.com/RuihanLu/EditableObjectNeRF" target="_blank" rel="noopener">Code</a></div>
               </div>
             </div>
@@ -242,7 +242,7 @@
               </div>
               <div lang="zh">
                 <p>后来，我回到了多模态大模型。那时让视频大模型理解 3D 场景，主流做法有两种：一种是用深度图和相机位姿算出 3D 坐标，直接编码进视觉 token；另一种是在视觉编码器旁边再接一个 3D foundation model，比如 VGGT，把两边的特征融合起来。</p>
-                <p>我们先做了一个很简单的实验：拿一个用 3D 输入训练好的模型，推理时把 3D 输入去掉，看它还剩下多少 3D 能力。结果它在 Scan2Cap 上的分数从 83.8 掉到 31.5，几乎和一个从没见过 3D 数据的二维模型一样。模型并没有真正学会 3D，只是一直依赖着这些输入。再看这两种做法本身，也各有代价：3D 坐标要经过下采样和体素化才能和 token 对齐，细节在这一步就丢了；外接的 3D 模型动辄十亿参数，推理变慢，两套特征也不容易对齐。</p>
+                <p>我们先做了一个很简单的实验：拿一个用 3D 输入训练好的模型，推理时把 3D 输入去掉，看它还剩下多少 3D 能力。结果它在 Scan2Cap 上的分数从 83.8 掉到 31.5，几乎和一个从没见过 3D 数据的2D 模型一样。模型并没有真正学会 3D，只是一直依赖着这些输入。再看这两种做法本身，也各有代价：3D 坐标要经过下采样和体素化才能和 token 对齐，细节在这一步就丢了；外接的 3D 模型动辄十亿参数，推理变慢，两套特征也不容易对齐。</p>
                 <p>所以在 <b>3D-IDE</b> 里，我们让几何只在训练时出现，作为监督，而不是输入。训练时，一个容量很小的几何验证器和一个冻结的 3D foundation model 一起当 teacher；验证器太小，替模型做不了 3D 的工作，视觉编码器只能自己把 3D 结构学进 token 里。推理时，这些模块全部拿掉，模型只看 RGB 视频。结果它比其他只用 RGB 的模型定位更准，和用了 3D 输入的方法相比也不落下风，推理时间少了一半多。</p>
                 <p>这引发了我的思考：3D-IDE 学到的 3D 理解，本质上是模型在看到画面的那一刻，对场景形成的一个判断。对只需要回答问题的模型来说，这个判断已经够用了。可机器人不一样，它的每一个动作都在改变场景，判断刚形成，就开始过时。那么，模型对 3D 空间的理解，是不是也应该能预测自己的动作会让场景变成什么样？</p>
               </div>
@@ -266,22 +266,22 @@
                 <p>With that question in mind, I started working on robots, where it comes up most directly. Most mainstream VLAs run in chunks: the model looks at the frame once, generates a whole stretch of actions in a row, and only observes again after executing them. In other words, the judgment the model forms when it sees the frame has to last through an entire chunk of actions. Yet those actions are themselves changing the scene. To put something into a drawer, for example, you first pull the drawer open, and once it is open, the drawer is in a different place, so the path for placing the object has to change too. The model can't see these changes mid-chunk and can only anticipate them from that first look; its judgment of the scene is usually not passed on to the next decision either. As a result, the arm often stops halfway, or repeats steps it has already done.</p>
                 <p>Existing methods also try to strengthen the model's understanding of the scene: some add geometric information to the VLA, others let it remember past frames. But the former describes the scene before the actions began, and the latter may remember where an object was before it got moved. Both are looking at a scene that has already passed, not the scene after their own actions have changed it.</p>
                 <p><b>EvoScene-VLA</b> lets the model work out how the scene will change while it generates actions. We represent the scene state with a small set of compact scene tokens, and the action expert generates the actions and the future scene states together in one flow matching process, so the actions are based not only on that first look but also on the changes they are expected to bring. The scene state predicted at the end of a chunk is passed to the next decision as a prior and corrected when new observations come in. As in 3D-IDE, the geometric supervision on the scene state and the 3D teacher appear only during training and are all removed at deployment.</p>
-                <p>One result I find interesting: just giving the model a scene state that is passed between decisions does not necessarily help. It only becomes useful once geometric constraints and supervision on the future scene are added as well. In the end, on top of LingBot-VLA, the average success rate over 31 RoboTwin tasks went from 86.4% to 88.8%, LIBERO improved by 3.8 points, and the average success rate across three real-robot tasks went from 37.3% to 42.0%.</p>
+                <p>One result I find interesting: just giving the model a scene state that is passed between decisions does not necessarily help. It only becomes useful once geometric constraints and supervision on the future scene are added as well.</p>
               </div>
               <div lang="zh">
                 <p>带着这个问题，我开始做机器人。在机器人上，这个问题来得最直接。主流的 VLA 大多是分块执行的：模型看一眼画面，就连续生成一段动作，执行完才重新观察。也就是说，模型在看到画面那一刻形成的判断，要撑过整整一段动作。可这段动作本身就在改变场景。比如要把东西放进抽屉，得先把抽屉拉开，而拉开之后，抽屉的位置已经变了，放东西的轨迹也得跟着调整。这些变化模型在动作中途看不到，只能凭最初那一眼去预料；上一次对场景的判断，也通常不会传给下一次决策。结果是机械臂常常停在半路，或者把做过的步骤又做一遍。</p>
                 <p>已有的方法也在增强模型对场景的理解：有的给 VLA 加上几何信息，有的让它记住过去的画面。但前者描述的是动作开始之前的场景，后者记住的，可能是物体被挪走之前的位置。它们看到的都是已经过去的场景，而不是被自己的动作改变之后的场景。</p>
                 <p><b>EvoScene-VLA</b> 让模型在生成动作的同时，也推演场景将如何变化。我们用一组紧凑的 scene token 表示场景状态，让 action expert 把动作和未来的场景状态放在同一个 flow matching 过程里一起生成，这样，动作参考的就不只是最初那一眼，还有它预计会带来的变化。一段动作结束时推演出的场景状态，会作为先验传给下一次决策，新的观测进来后再去校正它。和 3D-IDE 一样，约束场景状态的几何监督和 3D teacher 只在训练时出现，部署时全部拿掉。</p>
-                <p>有一个结果我觉得很有意思：只给模型加一个在决策之间传递的场景状态，并不一定能提升效果；只有同时加上几何约束和对未来场景的监督，传下去的状态才真正有用。最后，在 LingBot-VLA 的基础上，RoboTwin 31 个任务的平均成功率从 86.4% 提升到 88.8%，LIBERO 上提升 3.8 个百分点，三个真机任务的平均成功率从 37.3% 提升到 42.0%。</p>
+                <p>有一个结果我觉得很有意思：只给模型加一个在决策之间传递的场景状态，并不一定能提升效果；只有同时加上几何约束和对未来场景的监督，传下去的状态才真正有用。</p>
               </div>
             </div>
             <div class="paper">
               <div class="thumb fit"><img src="assets/evoscene.jpg" alt=""></div>
               <div class="body">
-                <div class="venue"><b>ICLR 2027</b><span lang="en">Under review</span><span lang="zh">在审</span></div>
+                <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
                 <div class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</div>
                 <div class="authors"><span lang="en">Chunked VLA · scene tokens · joint flow matching</span><span lang="zh">chunked VLA · scene token · joint flow matching</span></div>
-                <div class="tldr"><span lang="en">Predicts future scene states alongside each action chunk and carries them to the next decision; +2.4 on RoboTwin, +3.8 on LIBERO over LingBot-VLA.</span><span lang="zh">生成 action chunk 的同时预测未来的场景状态，并把它传给下一次决策；在 RoboTwin 与 LIBERO 上分别比 LingBot-VLA 提升 2.4 和 3.8 个百分点。</span></div>
+                <div class="tldr"><span lang="en">Predicts future scene states alongside each action chunk and carries them to the next decision; +2.4 on RoboTwin, +3.8 on LIBERO over LingBot-VLA.</span><span lang="zh">生成 action chunk 的同时预测未来的场景状态，并传给下一次决策；在 RoboTwin 和 LIBERO 上比 LingBot-VLA 分别高 2.4 和 3.8 个点。</span></div>
                 <div class="links"><a href="https://openreview.net/forum?id=U3vf5yLJ0X" target="_blank" rel="noopener">Paper</a></div>
               </div>
             </div>
@@ -350,6 +350,6 @@
     <span class="fine">© <span id="yr"></span> Ruihan Lu</span>
   </footer>
 </div>
-<script src="assets/site.js?v=20261211h"></script>
+<script src="assets/site.js?v=20261212c"></script>
 </body>
 </html>

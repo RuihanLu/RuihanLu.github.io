@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261211h">
+<link rel="stylesheet" href="assets/site.css?v=20261212c">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';var l=sessionStorage.getItem('lang');if(l)document.documentElement.lang=l}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="site-head">
-    <a class="brand" href="#">All about Ruihan Lu</a>
+    <a class="brand" href="#">Ruihan Lu</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#" aria-current="page"><span lang="en">Home</span><span lang="zh">主页</span></a>
       <a href="#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
@@ -104,18 +104,18 @@
         <article class="recent">
           <div class="thumb fit"><img src="assets/ctales.jpg" alt=""></div>
           <div class="body">
-            <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b><span>CVPR 2027</span></div>
+            <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
             <h3 class="title"><i>CTales</i>: A Multi-Region CT Dataset for Grounded Clinical Findings</h3>
-            <p class="tldr"><span lang="en">While annotating <b>CT-Lesion</b>, we found that clinical reports are selective by nature: when a scan shows both a tumor and a cyst, the report often mentions only the tumor. Scored on text alone, a model that misses the cyst looks perfect, while one that honestly points it out is marked wrong. So we map each sentence in a report to the 3D anatomical and lesion regions it describes, so that every conclusion a Medical VLM writes can be traced to evidence in the image, and hallucinations without image support can be filtered out.</span><span lang="zh">标注 <b>CT-Lesion</b> 时我们发现，临床报告天生有取舍：一张片子里同时有肿瘤和囊肿时，报告往往只写肿瘤；只拿文字打分，漏掉囊肿的模型看起来满分，如实指出来的模型反而被判错。于是我们把报告里的每一句描述对应到具体的 3D 解剖与病灶区域，让 Medical VLM 写下的每句结论都能在影像里找到依据，也能把缺乏影像支撑的幻觉筛出来。</span></p>
+            <p class="tldr"><span lang="en">While annotating <b>CT-Lesion</b>, we found that clinical reports are selective: when a scan shows both a tumor and a cyst, the report often mentions only the tumor. So we map each report sentence to the 3D region it describes, so every finding a Medical VLM writes can be checked against the image.</span><span lang="zh">标注 <b>CT-Lesion</b> 时我们发现，临床报告天生有取舍：同一张片子里有肿瘤和囊肿，报告往往只写肿瘤。于是我们把报告里的每一句对应到它所说的 3D 区域，让 Medical VLM 写下的每句结论都能在影像里找到依据。</span></p>
             <a class="more" href="about.html#medical"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="recent">
           <div class="thumb fit"><img src="assets/evoscene.jpg" alt=""></div>
           <div class="body">
-            <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b><span>ICLR 2027</span></div>
+            <div class="venue"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
             <h3 class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</h3>
-            <p class="tldr"><span lang="en">A robot changes the scene in front of it as it acts. A chunked VLA looks at the frame once and then executes several steps in a row, so by the middle of the chunk, its judgment of the scene is already out of date. We let the action expert predict how the scene will change while it generates actions, carry the updated scene state into the next decision, and correct it promptly with new observations; 3D geometric supervision is used only in training, and deployment needs no extra geometry modules (+2.4 points on RoboTwin and +3.8 on LIBERO over LingBot-VLA).</span><span lang="zh">机器人在执行动作的同时，也在改变眼前的场景。分块执行的 VLA 看一眼画面就连续执行好几步，动作才过半，模型对场景的判断其实已经过时了。我们让 action expert 在生成动作的同时预测场景将如何变化，把更新后的场景状态带入下一次决策，并用新的观测及时校正；3D 几何监督只在训练时使用，部署时不带任何额外的几何模块（在 RoboTwin 与 LIBERO 上分别比 LingBot-VLA 提升 2.4 和 3.8 个百分点）。</span></p>
+            <p class="tldr"><span lang="en">A chunked VLA looks once and then acts for several steps, so its judgment of the scene goes stale mid-chunk. We let the action expert predict how the scene will change while it generates actions, and carry that state into the next decision; 3D supervision is used only in training.</span><span lang="zh">分块执行的 VLA 看一眼画面就连续执行好几步，动作才过半，对场景的判断就已经过时。我们让 action expert 在生成动作的同时预测场景将如何变化，并把它带入下一次决策；3D 监督只在训练时使用。</span></p>
             <div class="links"><a href="https://openreview.net/forum?id=U3vf5yLJ0X" target="_blank" rel="noopener">Paper</a></div>
             <a class="more" href="about.html#vla"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
@@ -227,9 +227,10 @@
   </div>
 
   <footer class="site-foot">
+    <span><span lang="en">Happy to talk medical AI, 3D, robots, or whisky.</span><span lang="zh">欢迎来聊医疗 AI、3D、机器人，或者威士忌。</span></span>
     <span class="fine">© <span id="yr"></span> Ruihan Lu</span>
   </footer>
 </div>
-<script src="assets/site.js?v=20261211h"></script>
+<script src="assets/site.js?v=20261212c"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Shared styles for index.html, about.html and procedura.html.
+/* Shared styles for every page of the site.
    Breakpoints: phone < 720px, tablet 720–1079px, desktop >= 1080px. */
 
 :root{
@@ -325,7 +325,7 @@ html[data-theme="dark"] .v3d-canvas{background:#15181c}
 }
 
 /* Recent work: a text-led card (no figure while under review) */
-.recent{margin-top:28px;padding:24px 28px 26px;background:var(--card);border-radius:8px;box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(15,18,22,.04)}
+.recent{margin-top:28px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center;padding:12px 28px 12px 12px;background:var(--card);border-radius:8px;box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(15,18,22,.04)}
 .recent .title{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.34;color:var(--text);margin-top:8px}
 html[lang="zh"] .recent .title{line-height:1.45}
 .recent .tldr{margin-top:10px;max-width:690px;font-size:15.5px;line-height:1.65;color:var(--body)}
@@ -333,15 +333,13 @@ html[lang="zh"] .recent .title{line-height:1.45}
 .recent .more{margin-top:16px;color:var(--c)}
 .recent .links{margin-top:14px}
 .recent .links + .more{margin-top:12px}
-@media (max-width:719px){ .recent{padding:18px 18px 20px} .recent .title{font-size:19px} }
 .news + .more{margin-top:20px}
 .recent + .recent{margin-top:16px}
 .recent .title i{font-style:normal;font-weight:500}
-.recent{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center;padding:12px 28px 12px 12px}
 .recent .thumb{width:100%;height:auto;aspect-ratio:4/3}
 .recent .body{min-width:0;padding:12px 0 14px}
 @media (max-width:1079px){ .recent{grid-template-columns:220px minmax(0,1fr);gap:22px} }
-@media (max-width:719px){ .recent{grid-template-columns:1fr;gap:12px;padding:10px 10px 16px} .recent .thumb{aspect-ratio:16/10} .recent .body{padding:0 8px} }
+@media (max-width:719px){ .recent{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 10px 16px} .recent .title{font-size:19px} .recent .thumb{aspect-ratio:16/10} .recent .body{padding:0 8px} }
 
 
 /* Single-column page (news.html) */
@@ -374,7 +372,7 @@ html[lang="zh"] .recent .title{line-height:1.45}
 .g-poem .verse{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.7;letter-spacing:.12em;color:var(--text)}
 .g-poem .src{margin-top:12px;font-size:14px;color:var(--muted)}
 .g-poem .gloss{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.6;color:var(--body)}
-.g-poem .note{margin-top:18px;max-width:440px;font-size:15.5px;line-height:1.7;color:var(--body)}
+.g-poem .note{border-top:0;padding-top:0;margin-top:18px;max-width:440px;font-size:15.5px;line-height:1.7;color:var(--body)}
 @media (max-width:719px){ .g-feature{grid-template-columns:1fr;gap:22px;padding:22px 0} }
 
 /* Side B: films */
