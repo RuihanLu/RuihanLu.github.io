@@ -340,7 +340,9 @@ html[lang="zh"] .recent .title{line-height:1.45}
 /* Single-column page (news.html) */
 .solo{max-width:780px;margin:0 auto;padding-top:48px}
 .solo .news{margin-top:36px}
-@media (max-width:719px){ .solo{padding-top:32px} }
+.solo .news li{grid-template-columns:96px minmax(0,1fr)}
+.solo .news .yr{letter-spacing:.03em;white-space:nowrap}
+@media (max-width:719px){ .solo{padding-top:32px} .solo .news li{grid-template-columns:70px minmax(0,1fr);gap:12px} .solo .news .yr{font-size:13px} }
 
 /* Side B page */
 .sideb{max-width:1040px;margin:0 auto;padding-top:48px}
