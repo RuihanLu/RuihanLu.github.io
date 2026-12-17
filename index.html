@@ -75,6 +75,10 @@
         <!-- News: the five newest items. The full list is in news.html; add new items to both, newest first. -->
         <ol class="news">
           <li>
+            <span class="yr"><span lang="en">Dec 2026</span><span lang="zh">2026.12</span></span>
+            <p><span lang="en">Our paper <b>EvoScene-VLA</b> was accepted to <b>ICLR 2027</b>. Congratulations to Chushan, and see you in California in 2027!</span><span lang="zh">我们的论文 <b>EvoScene-VLA</b> 被 <b>ICLR 2027</b> 录用，祝贺 Chushan！2027 年加州见！</span></p>
+          </li>
+          <li>
             <span class="yr"><span lang="en">Oct 2026</span><span lang="zh">2026.10</span></span>
             <p><span lang="en">Two of our papers, <b>CT-Lesion</b> and <b>INVITA-WheatFieldState</b>, were accepted to <b>NeurIPS 2026</b>. Thanks to all my collaborators, and see you in Sydney!</span><span lang="zh">我们的两篇论文 <b>CT-Lesion</b> 与 <b>INVITA-WheatFieldState</b> 被 <b>NeurIPS 2026</b> 录用，感谢所有合作者，悉尼见！</span></p>
           </li>
@@ -89,10 +93,6 @@
           <li>
             <span class="yr"><span lang="en">Dec 2025</span><span lang="zh">2025.12</span></span>
             <p><span lang="en">Thanks to the <b>AJCAI 2025</b> organizing committee for recognizing my work as <b>Website Chair</b> with a <b>Service Award</b>!</span><span lang="zh">担任 <b>AJCAI 2025 Website Chair</b> 并获评 <b>Service Award</b>，感谢组委会！</span><span class="em" aria-hidden="true">&#8288;🎉</span></p>
-          </li>
-          <li>
-            <span class="yr"><span lang="en">Oct 2024</span><span lang="zh">2024.10</span></span>
-            <p><span lang="en"><b>MM-WLAuslan</b> was accepted to <b>NeurIPS 2024</b>.</span><span lang="zh"><b>MM-WLAuslan</b> 被 <b>NeurIPS 2024</b> 录用。</span></p>
           </li>
         </ol>
         <a class="more" href="news.html"><span lang="en">See all news</span><span lang="zh">全部动态</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -112,16 +112,6 @@
             <div class="links"><a href="about.html#medical"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
           </div>
         </div>
-        <div class="paper">
-          <div class="thumb fit"><img src="assets/evoscene.jpg" alt=""></div>
-          <div class="body">
-            <div class="venue review"><b><span lang="en">Under review</span><span lang="zh">在审</span></b></div>
-            <div class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</div>
-            <div class="authors"><span lang="en">Chunked VLA · scene tokens · joint flow matching</span><span lang="zh">chunked VLA · scene token · joint flow matching</span></div>
-            <div class="tldr"><span lang="en">A chunked VLA's view of the scene goes stale mid-chunk. We let the action expert predict how the scene will change and pass that state to the next decision.</span><span lang="zh">分块执行的 VLA 看一眼就连续执行好几步，对场景的判断很快过时。我们让 action expert 同时预测场景的变化，并把它带入下一次决策。</span></div>
-            <div class="links"><a href="about.html#vla"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
-          </div>
-        </div>
       </section>
 
       <section class="sec" id="publications" style="--c:var(--accent)">
@@ -132,6 +122,16 @@
         <div class="sec-note">
           <p lang="en">Here are a few works I picked out: some because I find them meaningful, some because working on them together was a wonderful experience. Thanks to all my collaborators.</p>
           <p lang="zh">这里是我挑出来的几项工作，有的因为我觉得它有意义，有的因为一起做它的过程很美好。感谢所有合作者。</p>
+        </div>
+        <div class="paper">
+          <div class="thumb fit"><img src="assets/evoscene.jpg" alt=""></div>
+          <div class="body">
+            <div class="venue pub"><b>ICLR 2027</b></div>
+            <div class="title"><i>EvoScene-VLA</i>: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control</div>
+            <div class="authors">Chushan Zhang, <b>Ruihan Lu</b>, Jinguang Tong, Xuesong Li, Yikai Wang, Hongdong Li</div>
+            <div class="tldr"><span lang="en">A chunked VLA's view of the scene goes stale mid-chunk. We let the action expert predict how the scene will change and pass that state to the next decision.</span><span lang="zh">分块执行的 VLA 看一眼就连续执行好几步，对场景的判断很快过时。我们让 action expert 同时预测场景的变化，并把它带入下一次决策。</span></div>
+            <div class="links"><a href="https://openreview.net/forum?id=U3vf5yLJ0X" target="_blank" rel="noopener">Paper</a><a href="about.html#vla"><span lang="en">The story behind it</span><span lang="zh">背后的故事</span></a></div>
+          </div>
         </div>
         <div class="paper">
           <div class="thumb fit"><img src="assets/ct-lesion.jpg" alt=""></div>
